@@ -2,7 +2,7 @@
   "id": "zenmux",
   "name": "ZenMux",
   "display_name": "ZenMux",
-  "updated_at": "2026-11-28T12:19:27.530Z",
+  "updated_at": "2026-11-28T13:19:25.001Z",
   "models": [
     {
       "id": "alibaba/wan3.0-video",
@@ -1547,9 +1547,9 @@
         ]
       },
       "cost": {
-        "input": 0.8906,
-        "output": 4.45301,
-        "cache_read": 0.17812
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
       },
       "limit": {
         "context": 256000,
@@ -1895,9 +1895,9 @@
         ]
       },
       "cost": {
-        "input": 1.74,
-        "output": 3.48,
-        "cache_read": 0.2
+        "input": 1.044,
+        "output": 2.088,
+        "cache_read": 0.2088
       },
       "limit": {
         "context": 1000000,
@@ -1908,7 +1908,7 @@
       },
       "vision": false,
       "interleaved": {
-        "field": "reasoning_content"
+        "field": "reasoning_details"
       },
       "extra_capabilities": {
         "reasoning": {
@@ -2131,7 +2131,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-01",
       "release_date": "2025-06-17",
@@ -2141,17 +2141,19 @@
         "input": [
           "text",
           "image",
+          "audio",
           "video",
-          "audio"
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.21,
-        "output": 1.8,
-        "cache_read": 0.021
+        "input": 0.3,
+        "output": 2.5,
+        "cache_read": 0.03,
+        "cache_write": 0.083333
       },
       "limit": {
         "context": 1048576,
@@ -2161,6 +2163,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
+      "interleaved": {
+        "field": "reasoning_details"
+      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -2177,8 +2182,9 @@
           "summaries": true,
           "visibility": "summary",
           "continuation": [
-            "thought_signatures"
-          ]
+            "thinking_blocks"
+          ],
+          "interleaved": true
         }
       }
     },
@@ -2192,7 +2198,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-01",
       "release_date": "2025-07-22",
@@ -2202,16 +2208,18 @@
         "input": [
           "text",
           "image",
+          "audio",
           "video",
-          "audio"
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.07,
-        "output": 0.28
+        "input": 0.1,
+        "output": 0.4,
+        "cache_read": 0.01
       },
       "limit": {
         "context": 1048576,
@@ -3084,7 +3092,8 @@
       },
       "cost": {
         "input": 0.075,
-        "output": 0.22
+        "output": 0.22,
+        "cache_read": 0.015
       },
       "limit": {
         "context": 262144,
@@ -3838,9 +3847,7 @@
         "input": [
           "text",
           "image",
-          "video",
-          "pdf",
-          "audio"
+          "pdf"
         ],
         "output": [
           "text"
@@ -4540,11 +4547,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 0.5,
+        "output": 1.5,
+        "cache_read": 0.05
       },
       "limit": {
         "context": 256000,
@@ -4751,9 +4764,9 @@
         ]
       },
       "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 1,
+        "output": 4,
+        "cache_read": 0.25
       },
       "limit": {
         "context": 1048576,
@@ -4762,21 +4775,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "moonshotai/kimi-k3",
@@ -5065,7 +5064,7 @@
       "reasoning": {
         "supported": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2024-04",
       "release_date": "2025-04-14",
@@ -5081,9 +5080,9 @@
         ]
       },
       "cost": {
-        "input": 0.09,
-        "output": 0.36,
-        "cache_read": 0.022
+        "input": 0.1,
+        "output": 0.4,
+        "cache_read": 0.025
       },
       "limit": {
         "context": 1047576,
@@ -5257,8 +5256,9 @@
         ]
       },
       "cost": {
-        "input": 1.1,
-        "output": 9
+        "input": 1.25,
+        "output": 10,
+        "cache_read": 0.125
       },
       "limit": {
         "context": 400000,
@@ -5729,16 +5729,17 @@
       "open_weights": false,
       "modalities": {
         "input": [
+          "image",
           "text",
-          "image"
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 19.0909,
-        "output": 152.7273
+        "input": 21,
+        "output": 168
       },
       "limit": {
         "context": 400000,
@@ -6081,7 +6082,7 @@
       "id": "openai/gpt-5.4-pro",
       "name": "OpenAI: GPT-5.4 Pro",
       "display_name": "OpenAI: GPT-5.4 Pro",
-      "type": "image-generation",
+      "type": "chat",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -6099,13 +6100,13 @@
           "image"
         ],
         "output": [
-          "text",
-          "image"
+          "text"
         ]
       },
       "cost": {
-        "input": 27.2727,
-        "output": 163.6364
+        "input": 30,
+        "output": 180,
+        "cache_read": 3
       },
       "limit": {
         "context": 1050000,
@@ -6201,7 +6202,7 @@
       "id": "openai/gpt-5.5-pro",
       "name": "OpenAI: GPT-5.5 Pro",
       "display_name": "OpenAI: GPT-5.5 Pro",
-      "type": "image-generation",
+      "type": "chat",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -6216,16 +6217,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
-          "text",
-          "image"
+          "text"
         ]
       },
       "cost": {
-        "input": 27.2727,
-        "output": 163.6364
+        "input": 30,
+        "output": 180,
+        "cache_read": 3
       },
       "limit": {
         "context": 1050000,
@@ -6778,11 +6780,6 @@
           "image"
         ]
       },
-      "cost": {
-        "input": 5.0505,
-        "output": 30.303,
-        "cache_read": 1.2626
-      },
       "limit": {
         "context": 10000,
         "output": 8192
@@ -7035,35 +7032,28 @@
       "id": "pixverse/v6",
       "name": "PixVerse: V6",
       "display_name": "PixVerse: V6",
-      "type": "chat",
-      "attachment": true,
+      "type": "image-generation",
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "tool_call": true,
-      "release_date": "2026-05-15",
-      "last_updated": "2026-05-15",
-      "open_weights": true,
+      "tool_call": false,
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
-          "text"
+          "video"
         ]
       },
-      "cost": {
-        "input": 0.306,
-        "output": 0.306,
-        "cache_read": 0.153
-      },
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 8192,
+        "output": 8192
       },
       "metadata": {
+        "ownedBy": "pixverse",
+        "created": 1786436837,
         "source": "public-provider-conf"
       },
       "vision": true
@@ -7303,21 +7293,32 @@
       "id": "qwen/qwen3-vl-plus",
       "name": "Qwen: Qwen3-VL-Plus",
       "display_name": "Qwen: Qwen3-VL-Plus",
-      "type": "image-generation",
+      "type": "chat",
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": true
       },
       "temperature": true,
       "tool_call": true,
+      "knowledge": "2025-04",
+      "release_date": "2025-09-23",
+      "last_updated": "2025-09-23",
+      "open_weights": false,
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 0.2,
+        "output": 1.6,
+        "cache_read": 0.04
       },
       "limit": {
         "context": 262144,
@@ -8001,9 +8002,9 @@
         ]
       },
       "cost": {
-        "input": 5.29,
-        "output": 31.74,
-        "cache_read": 0.529
+        "input": 5,
+        "output": 30,
+        "cache_read": 0.5
       },
       "limit": {
         "context": 1000000,
@@ -9195,7 +9196,7 @@
         ]
       },
       "cost": {
-        "input": 0.072,
+        "input": 0.06,
         "output": 0.4,
         "cache_read": 0.01
       },
@@ -9479,15 +9480,14 @@
       },
       "temperature": true,
       "tool_call": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "open_weights": true,
+      "release_date": "2026-09-18",
+      "last_updated": "2026-09-18",
+      "open_weights": false,
       "modalities": {
         "input": [
           "text",
           "image",
-          "video",
-          "pdf"
+          "video"
         ],
         "output": [
           "text"
