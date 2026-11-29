@@ -2,7 +2,7 @@
   "id": "zenmux",
   "name": "ZenMux",
   "display_name": "ZenMux",
-  "updated_at": "2026-11-29T18:19:28.870Z",
+  "updated_at": "2026-11-29T19:19:39.412Z",
   "models": [
     {
       "id": "alibaba/wan3.0-video",
@@ -124,9 +124,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -142,7 +139,7 @@
           ],
           "interleaved": true,
           "summaries": true,
-          "visibility": "summary",
+          "visibility": "omitted",
           "continuation": [
             "thinking_blocks"
           ],
@@ -194,9 +191,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -212,7 +206,7 @@
           ],
           "interleaved": true,
           "summaries": true,
-          "visibility": "summary",
+          "visibility": "omitted",
           "continuation": [
             "thinking_blocks"
           ],
@@ -243,7 +237,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -251,7 +246,9 @@
       },
       "cost": {
         "input": 8,
-        "output": 40
+        "output": 40,
+        "cache_read": 0.2,
+        "cache_write": 10
       },
       "limit": {
         "context": 1000000,
@@ -298,7 +295,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-02-28",
       "release_date": "2025-10-15",
@@ -315,10 +312,10 @@
         ]
       },
       "cost": {
-        "input": 0.8586,
-        "output": 4.2929,
-        "cache_read": 0.0859,
-        "cache_write": 1.0732
+        "input": 1,
+        "output": 5,
+        "cache_read": 0.1,
+        "cache_write": 1.25
       },
       "limit": {
         "context": 200000,
@@ -377,10 +374,10 @@
         ]
       },
       "cost": {
-        "input": 0.1105,
-        "output": 0.5525,
-        "cache_read": 0.01105,
-        "cache_write": 0.138125
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01,
+        "cache_write": 0.125
       },
       "limit": {
         "context": 1000000,
@@ -401,7 +398,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-05",
       "release_date": "2025-11-24",
@@ -418,10 +415,10 @@
         ]
       },
       "cost": {
-        "input": 4.2929,
-        "output": 21.4646,
-        "cache_read": 0.4293,
-        "cache_write": 5.3662
+        "input": 5,
+        "output": 25,
+        "cache_read": 0.5,
+        "cache_write": 6.25
       },
       "limit": {
         "context": 200000,
@@ -478,7 +475,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -486,7 +484,9 @@
       },
       "cost": {
         "input": 5,
-        "output": 25
+        "output": 25,
+        "cache_read": 0.5,
+        "cache_write": 6.25
       },
       "limit": {
         "context": 1000000,
@@ -544,7 +544,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -552,7 +553,9 @@
       },
       "cost": {
         "input": 5,
-        "output": 25
+        "output": 25,
+        "cache_read": 0.5,
+        "cache_write": 6.25
       },
       "limit": {
         "context": 1000000,
@@ -608,7 +611,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -616,7 +620,9 @@
       },
       "cost": {
         "input": 5,
-        "output": 25
+        "output": 25,
+        "cache_read": 0.5,
+        "cache_write": 6.25
       },
       "limit": {
         "context": 1000000,
@@ -693,18 +699,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -747,21 +744,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "anthropic/claude-sonnet-4.5",
@@ -773,7 +756,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-01-31",
       "release_date": "2025-09-29",
@@ -790,10 +773,10 @@
         ]
       },
       "cost": {
-        "input": 2.5758,
-        "output": 12.8788,
-        "cache_read": 0.2576,
-        "cache_write": 3.2197
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": 3.75
       },
       "limit": {
         "context": 1000000,
@@ -844,7 +827,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -852,7 +836,9 @@
       },
       "cost": {
         "input": 3,
-        "output": 15
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": 3.75
       },
       "limit": {
         "context": 1000000,
@@ -931,18 +917,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -973,10 +950,10 @@
         ]
       },
       "cost": {
-        "input": 2.21,
-        "output": 11.05,
-        "cache_read": 0.1105,
-        "cache_write": 2.7625
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.2,
+        "cache_write": 2.5
       },
       "limit": {
         "context": 1000000,
@@ -1571,9 +1548,9 @@
         ]
       },
       "cost": {
-        "input": 0.8906,
-        "output": 4.45301,
-        "cache_read": 0.17812
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
       },
       "limit": {
         "context": 256000,
@@ -1817,9 +1794,9 @@
         ]
       },
       "cost": {
-        "input": 0.293,
-        "output": 0.4395,
-        "cache_read": 0.0293
+        "input": 0.28,
+        "output": 0.4,
+        "cache_read": 0.13
       },
       "limit": {
         "context": 128000,
@@ -1859,10 +1836,6 @@
           "text"
         ]
       },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
       "limit": {
         "context": 1000000,
         "output": 384000
@@ -1871,6 +1844,9 @@
         "source": "public-provider-conf"
       },
       "vision": false,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -1982,9 +1958,9 @@
         ]
       },
       "cost": {
-        "input": 0.14,
-        "output": 0.42,
-        "cache_read": 0.0042
+        "input": 0.22,
+        "output": 0.66,
+        "cache_read": 0.007
       },
       "limit": {
         "context": 1000000,
@@ -1995,7 +1971,7 @@
       },
       "vision": true,
       "interleaved": {
-        "field": "reasoning_details"
+        "field": "reasoning_content"
       },
       "extra_capabilities": {
         "reasoning": {
@@ -2166,12 +2142,16 @@
           "text",
           "image",
           "audio",
-          "video",
           "pdf"
         ],
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 2.5,
+        "cache_read": 0.03
       },
       "limit": {
         "context": 1048576,
@@ -2229,6 +2209,10 @@
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.1
       },
       "limit": {
         "context": 1048576,
@@ -2345,7 +2329,7 @@
       "cost": {
         "input": 0.25,
         "output": 1.5,
-        "cache_read": 0.025
+        "cache_read": 0.03
       },
       "limit": {
         "context": 1048576,
@@ -2392,8 +2376,7 @@
       "cost": {
         "input": 2,
         "output": 12,
-        "cache_read": 0.2,
-        "cache_write": 0.375
+        "cache_read": 0.2
       },
       "limit": {
         "context": 1048576,
@@ -2403,9 +2386,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -2419,9 +2399,8 @@
           "summaries": true,
           "visibility": "summary",
           "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true
+            "thought_signatures"
+          ]
         }
       }
     },
@@ -2446,7 +2425,8 @@
           "text",
           "image",
           "video",
-          "audio"
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2454,7 +2434,8 @@
       },
       "cost": {
         "input": 1.5,
-        "output": 9
+        "output": 9,
+        "cache_read": 0.15
       },
       "limit": {
         "context": 1048576,
@@ -2516,7 +2497,7 @@
         "input": 0.3,
         "output": 2.5,
         "cache_read": 0.03,
-        "cache_write": 0.083333
+        "cache_write": 0.03
       },
       "limit": {
         "context": 1048576,
@@ -2526,18 +2507,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -2562,7 +2534,8 @@
           "text",
           "image",
           "video",
-          "audio"
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2570,7 +2543,9 @@
       },
       "cost": {
         "input": 1.5,
-        "output": 7.5
+        "output": 7.5,
+        "cache_read": 0.15,
+        "cache_write": 1.5
       },
       "limit": {
         "context": 1048576,
@@ -2621,15 +2596,17 @@
           "text",
           "image",
           "video",
-          "audio"
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 1.35,
-        "output": 6.75
+        "input": 0.75,
+        "output": 3.75,
+        "cache_read": 0.075
       },
       "limit": {
         "context": 1048576,
@@ -2687,9 +2664,9 @@
         ]
       },
       "cost": {
-        "input": 0.82875,
-        "output": 4.14375,
-        "cache_read": 0.082875
+        "input": 0.75,
+        "output": 3.75,
+        "cache_read": 0.075
       },
       "limit": {
         "context": 1048576,
@@ -2729,7 +2706,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": true,
+      "temperature": false,
       "tool_call": true,
       "knowledge": "2026-03",
       "release_date": "2026-10-13",
@@ -2737,10 +2714,11 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "audio",
-          "image",
           "text",
-          "video"
+          "image",
+          "video",
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2748,7 +2726,8 @@
       },
       "cost": {
         "input": 2,
-        "output": 10
+        "output": 10,
+        "cache_read": 0.1
       },
       "limit": {
         "context": 1048576,
@@ -2769,7 +2748,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": true,
+      "temperature": false,
       "tool_call": true,
       "knowledge": "2026-03",
       "release_date": "2026-11-10",
@@ -2777,10 +2756,11 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "audio",
-          "image",
           "text",
-          "video"
+          "image",
+          "video",
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2788,7 +2768,8 @@
       },
       "cost": {
         "input": 2,
-        "output": 10
+        "output": 10,
+        "cache_read": 0.1
       },
       "limit": {
         "context": 1048576,
@@ -2809,7 +2790,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": true,
+      "temperature": false,
       "tool_call": true,
       "knowledge": "2026-03",
       "release_date": "2026-11-12",
@@ -2817,10 +2798,11 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "audio",
-          "image",
           "text",
-          "video"
+          "image",
+          "video",
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2828,7 +2810,8 @@
       },
       "cost": {
         "input": 1.5,
-        "output": 7.5
+        "output": 7.5,
+        "cache_read": 0.075
       },
       "limit": {
         "context": 1048576,
@@ -2849,7 +2832,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": true,
+      "temperature": false,
       "tool_call": true,
       "knowledge": "2026-03",
       "release_date": "2026-11-18",
@@ -2857,10 +2840,11 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "audio",
-          "image",
           "text",
-          "video"
+          "image",
+          "video",
+          "audio",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2868,7 +2852,8 @@
       },
       "cost": {
         "input": 3,
-        "output": 15
+        "output": 15,
+        "cache_read": 0.15
       },
       "limit": {
         "context": 1048576,
@@ -2922,8 +2907,7 @@
       "type": "chat",
       "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": true
       },
       "temperature": true,
       "tool_call": true,
@@ -2940,10 +2924,9 @@
         ]
       },
       "cost": {
-        "input": 0.067,
-        "output": 0.29,
-        "cache_read": 0.039,
-        "cache_write": 0
+        "input": 0.14,
+        "output": 0.4,
+        "cache_read": 0.05
       },
       "limit": {
         "context": 262144,
@@ -2966,8 +2949,7 @@
       "type": "chat",
       "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": true
       },
       "temperature": true,
       "tool_call": true,
@@ -2985,8 +2967,9 @@
         ]
       },
       "cost": {
-        "input": 0.14,
-        "output": 0.4
+        "input": 0.75,
+        "output": 1,
+        "cache_read": 0.25
       },
       "limit": {
         "context": 262144,
@@ -3559,6 +3542,7 @@
         "supported": true,
         "default": true
       },
+      "temperature": true,
       "tool_call": true,
       "release_date": "2026-11-02",
       "last_updated": "2026-11-02",
@@ -4217,7 +4201,6 @@
       },
       "temperature": true,
       "tool_call": true,
-      "knowledge": "2025-01-01",
       "release_date": "2025-10-27",
       "last_updated": "2025-10-27",
       "open_weights": true,
@@ -4230,10 +4213,9 @@
         ]
       },
       "cost": {
-        "input": 0.3,
-        "output": 1.2,
-        "cache_read": 0.03,
-        "cache_write": 0.375
+        "input": 0.2,
+        "output": 1,
+        "cache_read": 0.03
       },
       "limit": {
         "context": 204800,
@@ -4288,7 +4270,6 @@
       },
       "temperature": true,
       "tool_call": true,
-      "knowledge": "2025-01-01",
       "release_date": "2025-12-23",
       "last_updated": "2025-12-23",
       "open_weights": true,
@@ -4301,10 +4282,8 @@
         ]
       },
       "cost": {
-        "input": 0.3,
-        "output": 1.2,
-        "cache_read": 0.03,
-        "cache_write": 0.375
+        "input": 0.27,
+        "output": 1.1
       },
       "limit": {
         "context": 204800,
@@ -4356,18 +4335,9 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -4446,9 +4416,6 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -4487,8 +4454,7 @@
       "cost": {
         "input": 0.6,
         "output": 2.4,
-        "cache_read": 0.06,
-        "cache_write": 0.375
+        "cache_read": 0.06
       },
       "limit": {
         "context": 204800,
@@ -4498,9 +4464,6 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -4518,7 +4481,7 @@
       "name": "MiniMax: MiniMax M3",
       "display_name": "MiniMax: MiniMax M3",
       "type": "chat",
-      "attachment": false,
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": true
@@ -4530,17 +4493,18 @@
       "open_weights": true,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.23,
-        "output": 0.96,
-        "cache_read": 0.05,
-        "cache_write": 0
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.06
       },
       "limit": {
         "context": 1000000,
@@ -4549,10 +4513,19 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": false,
+      "vision": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -4582,9 +4555,9 @@
         ]
       },
       "cost": {
-        "input": 0.16575,
-        "output": 0.663,
-        "cache_read": 0.016575
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.015
       },
       "limit": {
         "context": 1000000,
@@ -4685,17 +4658,16 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.95,
-        "output": 4,
-        "cache_read": 0.16
+        "input": 0.77,
+        "output": 3.4,
+        "cache_read": 0.14
       },
       "limit": {
         "context": 262144,
@@ -4705,9 +4677,18 @@
         "source": "public-provider-conf"
       },
       "vision": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -4721,7 +4702,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": true,
+      "temperature": false,
       "tool_call": true,
       "knowledge": "2025-01",
       "release_date": "2026-06-12",
@@ -4737,8 +4718,9 @@
         ]
       },
       "cost": {
-        "input": 1.0022,
-        "output": 4.22
+        "input": 0.85916,
+        "output": 3.8,
+        "cache_read": 0.17993
       },
       "limit": {
         "context": 262144,
@@ -4888,17 +4870,16 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 3,
-        "output": 15,
-        "cache_read": 0.3
+        "input": 2.7,
+        "output": 13.5,
+        "cache_read": 0.27
       },
       "limit": {
         "context": 1048576,
@@ -4908,9 +4889,18 @@
         "source": "public-provider-conf"
       },
       "vision": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -4932,15 +4922,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 1.24,
-        "output": 6.2
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.2
       },
       "limit": {
         "context": 1048576,
@@ -4979,8 +4971,7 @@
       "cost": {
         "input": 4,
         "output": 20,
-        "cache_read": 0.2,
-        "cache_write": 4
+        "cache_read": 0.2
       },
       "limit": {
         "context": 1048576,
@@ -4989,21 +4980,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "openai/chat-latest",
@@ -5106,6 +5083,11 @@
           "text"
         ]
       },
+      "cost": {
+        "input": 2,
+        "output": 8,
+        "cache_read": 0.5
+      },
       "limit": {
         "context": 1047576,
         "output": 32768
@@ -5139,6 +5121,11 @@
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 0.4,
+        "output": 1.6,
+        "cache_read": 0.1
       },
       "limit": {
         "context": 1047576,
@@ -5175,11 +5162,12 @@
       },
       "cost": {
         "input": 0.1,
-        "output": 0.4
+        "output": 0.4,
+        "cache_read": 0.03
       },
       "limit": {
         "context": 1047576,
-        "output": 942818
+        "output": 32768
       },
       "metadata": {
         "source": "public-provider-conf"
@@ -5204,7 +5192,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -5212,7 +5201,8 @@
       },
       "cost": {
         "input": 2.5,
-        "output": 10
+        "output": 10,
+        "cache_read": 1.25
       },
       "limit": {
         "context": 128000,
@@ -5241,15 +5231,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.162,
-        "output": 0.648
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.075
       },
       "limit": {
         "context": 128000,
@@ -5284,6 +5276,11 @@
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 1.25,
+        "output": 10,
+        "cache_read": 0.125
       },
       "limit": {
         "context": 400000,
@@ -5325,7 +5322,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2024-09-30",
       "release_date": "2025-09-15",
@@ -5341,8 +5338,9 @@
         ]
       },
       "cost": {
-        "input": 1.1,
-        "output": 9
+        "input": 1.25,
+        "output": 10,
+        "cache_read": 0.125
       },
       "limit": {
         "context": 400000,
@@ -5399,6 +5397,11 @@
           "text"
         ]
       },
+      "cost": {
+        "input": 0.25,
+        "output": 2,
+        "cache_read": 0.025
+      },
       "limit": {
         "context": 400000,
         "output": 128000
@@ -5434,7 +5437,7 @@
       "name": "OpenAI: GPT-5 Nano",
       "display_name": "OpenAI: GPT-5 Nano",
       "type": "chat",
-      "attachment": true,
+      "attachment": false,
       "reasoning": {
         "supported": true,
         "default": true
@@ -5447,8 +5450,7 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "text"
@@ -5456,7 +5458,8 @@
       },
       "cost": {
         "input": 0.05,
-        "output": 0.4
+        "output": 0.4,
+        "cache_read": 0.005
       },
       "limit": {
         "context": 400000,
@@ -5465,7 +5468,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
+      "vision": false,
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -5514,8 +5517,8 @@
         ]
       },
       "cost": {
-        "input": 13.6364,
-        "output": 109.0909
+        "input": 15,
+        "output": 120
       },
       "limit": {
         "context": 400000,
@@ -5566,6 +5569,11 @@
           "text"
         ]
       },
+      "cost": {
+        "input": 1.25,
+        "output": 10,
+        "cache_read": 0.125
+      },
       "limit": {
         "context": 400000,
         "output": 128000
@@ -5606,7 +5614,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2024-09-30",
       "release_date": "2025-11-13",
@@ -5622,9 +5630,9 @@
         ]
       },
       "cost": {
-        "input": 1.1,
-        "output": 9,
-        "cache_read": 0.11
+        "input": 1.25,
+        "output": 10,
+        "cache_read": 0.125
       },
       "limit": {
         "context": 400000,
@@ -5661,12 +5669,12 @@
       "name": "OpenAI: GPT-5.1-Codex-Mini",
       "display_name": "OpenAI: GPT-5.1-Codex-Mini",
       "type": "chat",
-      "attachment": false,
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2024-09-30",
       "release_date": "2025-11-13",
@@ -5674,16 +5682,17 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.22,
-        "output": 1.8,
-        "cache_read": 0.022
+        "input": 0.25,
+        "output": 2,
+        "cache_read": 0.025
       },
       "limit": {
         "context": 400000,
@@ -5692,7 +5701,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": false,
+      "vision": true,
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -5739,6 +5748,11 @@
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 1.75,
+        "output": 14,
+        "cache_read": 0.175
       },
       "limit": {
         "context": 400000,
@@ -5797,8 +5811,8 @@
         ]
       },
       "cost": {
-        "input": 19.0909,
-        "output": 152.7273
+        "input": 21,
+        "output": 168
       },
       "limit": {
         "context": 400000,
@@ -5848,16 +5862,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 1.6,
-        "output": 13,
-        "cache_read": 0.16
+        "input": 1.75,
+        "output": 14,
+        "cache_read": 0.175
       },
       "limit": {
         "context": 400000,
@@ -5899,7 +5914,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-08-31",
       "release_date": "2026-02-05",
@@ -5908,7 +5923,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
@@ -5916,7 +5932,8 @@
       },
       "cost": {
         "input": 1.75,
-        "output": 14
+        "output": 14,
+        "cache_read": 0.175
       },
       "limit": {
         "context": 400000,
@@ -5964,22 +5981,6 @@
       "release_date": "2026-03-05",
       "last_updated": "2026-03-05",
       "open_weights": false,
-      "experimental": {
-        "modes": {
-          "fast": {
-            "cost": {
-              "input": 5,
-              "output": 30,
-              "cache_read": 0.5
-            },
-            "provider": {
-              "body": {
-                "service_tier": "priority"
-              }
-            }
-          }
-        }
-      },
       "modalities": {
         "input": [
           "text",
@@ -5989,6 +5990,11 @@
         "output": [
           "text"
         ]
+      },
+      "cost": {
+        "input": 2.5,
+        "output": 15,
+        "cache_read": 0.25
       },
       "limit": {
         "context": 1050000,
@@ -6031,7 +6037,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-08-31",
       "release_date": "2026-03-17",
@@ -6048,7 +6054,8 @@
       },
       "cost": {
         "input": 0.75,
-        "output": 4.5
+        "output": 4.5,
+        "cache_read": 0.075
       },
       "limit": {
         "context": 400000,
@@ -6091,7 +6098,7 @@
         "supported": true,
         "default": false
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2025-08-31",
       "release_date": "2026-03-17",
@@ -6108,7 +6115,8 @@
       },
       "cost": {
         "input": 0.2,
-        "output": 1.25
+        "output": 1.25,
+        "cache_read": 0.02
       },
       "limit": {
         "context": 400000,
@@ -6226,9 +6234,9 @@
         ]
       },
       "cost": {
-        "input": 5.525,
-        "output": 33.15,
-        "cache_read": 0.5525
+        "input": 5,
+        "output": 30,
+        "cache_read": 0.5
       },
       "limit": {
         "context": 1050000,
@@ -6264,7 +6272,7 @@
       "id": "openai/gpt-5.5-pro",
       "name": "OpenAI: GPT-5.5 Pro",
       "display_name": "OpenAI: GPT-5.5 Pro",
-      "type": "image-generation",
+      "type": "chat",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -6279,16 +6287,16 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
-          "text",
-          "image"
+          "text"
         ]
       },
       "cost": {
-        "input": 27.2727,
-        "output": 163.6364
+        "input": 30,
+        "output": 180
       },
       "limit": {
         "context": 1050000,
@@ -6344,9 +6352,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -6367,12 +6372,7 @@
             "medium",
             "high"
           ],
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true
+          "visibility": "hidden"
         }
       }
     },
@@ -6404,7 +6404,7 @@
       },
       "cost": {
         "input": 4,
-        "output": 20,
+        "output": 24,
         "cache_read": 0.4,
         "cache_write": 5
       },
@@ -6416,9 +6416,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -6439,12 +6436,7 @@
             "medium",
             "high"
           ],
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true
+          "visibility": "hidden"
         }
       }
     },
@@ -6488,9 +6480,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -6511,12 +6500,7 @@
             "medium",
             "high"
           ],
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true
+          "visibility": "hidden"
         }
       }
     },
@@ -6560,18 +6544,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -6602,10 +6577,10 @@
         ]
       },
       "cost": {
-        "input": 0.1105,
-        "output": 0.5525,
-        "cache_read": 0.01105,
-        "cache_write": 0.138125
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01,
+        "cache_write": 0.125
       },
       "limit": {
         "context": 1050000,
@@ -6626,7 +6601,7 @@
         "supported": true,
         "default": true
       },
-      "temperature": false,
+      "temperature": true,
       "tool_call": true,
       "knowledge": "2026-04-20",
       "release_date": "2026-09-22",
@@ -6634,8 +6609,9 @@
       "open_weights": false,
       "modalities": {
         "input": [
+          "text",
           "image",
-          "text"
+          "pdf"
         ],
         "output": [
           "text"
@@ -6643,7 +6619,9 @@
       },
       "cost": {
         "input": 2,
-        "output": 10
+        "output": 10,
+        "cache_read": 0.2,
+        "cache_write": 2.5
       },
       "limit": {
         "context": 1050000,
@@ -6672,8 +6650,9 @@
       "open_weights": false,
       "modalities": {
         "input": [
+          "text",
           "image",
-          "text"
+          "pdf"
         ],
         "output": [
           "text"
@@ -6681,7 +6660,9 @@
       },
       "cost": {
         "input": 2,
-        "output": 10
+        "output": 10,
+        "cache_read": 0.1,
+        "cache_write": 2.5
       },
       "limit": {
         "context": 1050000,
@@ -6721,7 +6702,8 @@
       "cost": {
         "input": 1,
         "output": 5,
-        "cache_read": 0.05
+        "cache_read": 0.05,
+        "cache_write": 1.25
       },
       "limit": {
         "context": 1050000,
@@ -6730,21 +6712,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "openai/gpt-6.2-astra",
@@ -6775,7 +6743,8 @@
       "cost": {
         "input": 8,
         "output": 40,
-        "cache_read": 0.4
+        "cache_read": 0.4,
+        "cache_write": 10
       },
       "limit": {
         "context": 1050000,
@@ -6784,21 +6753,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "openai/gpt-6.2-sol",
@@ -6829,7 +6784,8 @@
       "cost": {
         "input": 2,
         "output": 10,
-        "cache_read": 0.1
+        "cache_read": 0.1,
+        "cache_write": 2.5
       },
       "limit": {
         "context": 1050000,
@@ -6838,21 +6794,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "openai/gpt-image-1.5",
@@ -6908,11 +6850,6 @@
         "output": [
           "image"
         ]
-      },
-      "cost": {
-        "input": 5.0505,
-        "output": 30.303,
-        "cache_read": 1.2626
       },
       "limit": {
         "context": 10000,
@@ -7450,10 +7387,9 @@
         ]
       },
       "cost": {
-        "input": 0.144,
-        "output": 1.434,
-        "cache_read": 0.014,
-        "cache_write": 0.18
+        "input": 0.2,
+        "output": 1.6,
+        "cache_read": 0.04
       },
       "limit": {
         "context": 262144,
@@ -7463,9 +7399,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -7483,32 +7416,29 @@
       "name": "Qwen: Qwen3.5-Flash",
       "display_name": "Qwen: Qwen3.5-Flash",
       "type": "chat",
-      "attachment": true,
+      "attachment": false,
       "reasoning": {
         "supported": true,
         "default": true
       },
       "temperature": true,
       "tool_call": true,
-      "knowledge": "2025-01-01",
       "release_date": "2026-02-23",
       "last_updated": "2026-02-23",
       "open_weights": false,
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video"
+          "text"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 0.1,
-        "output": 0.4,
-        "cache_read": 0.02,
-        "cache_write": 0.125
+        "input": 0.029,
+        "output": 0.287,
+        "cache_read": 0.0058,
+        "cache_write": 0.03625
       },
       "limit": {
         "context": 1024000,
@@ -7517,7 +7447,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
+      "vision": false,
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -7558,9 +7488,7 @@
       },
       "cost": {
         "input": 0.4,
-        "output": 2.4,
-        "cache_read": 0.08,
-        "cache_write": 0.5
+        "output": 2.4
       },
       "limit": {
         "context": 1000000,
@@ -7609,9 +7537,7 @@
       },
       "cost": {
         "input": 0.25,
-        "output": 1.5,
-        "cache_read": 0.025,
-        "cache_write": 0.31
+        "output": 1.5
       },
       "limit": {
         "context": 1000000,
@@ -7653,8 +7579,7 @@
         "input": [
           "text",
           "image",
-          "video",
-          "pdf"
+          "video"
         ],
         "output": [
           "text"
@@ -7662,9 +7587,7 @@
       },
       "cost": {
         "input": 0.5,
-        "output": 3,
-        "cache_read": 0.1,
-        "cache_write": 0.625
+        "output": 3
       },
       "limit": {
         "context": 1000000,
@@ -7764,10 +7687,10 @@
         ]
       },
       "cost": {
-        "input": 1.475,
-        "output": 4.425,
-        "cache_read": 0.295,
-        "cache_write": 1.84375
+        "input": 0.825,
+        "output": 2.4755,
+        "cache_read": 0.165,
+        "cache_write": 1.03125
       },
       "limit": {
         "context": 1000000,
@@ -7777,18 +7700,9 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -7819,10 +7733,9 @@
         ]
       },
       "cost": {
-        "input": 0.32,
-        "output": 1.28,
-        "cache_read": 0.064,
-        "cache_write": 0.4
+        "input": 0.4,
+        "output": 1.6,
+        "cache_read": 0.08
       },
       "limit": {
         "context": 1000000,
@@ -7832,18 +7745,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -7872,7 +7776,8 @@
       },
       "cost": {
         "input": 2,
-        "output": 6
+        "output": 6,
+        "cache_read": 0.25
       },
       "limit": {
         "context": 1000000,
@@ -7914,9 +7819,9 @@
         ]
       },
       "cost": {
-        "input": 0.16575,
-        "output": 0.7735,
-        "cache_read": 0.0442
+        "input": 0.45,
+        "output": 2.5,
+        "cache_read": 0.05
       },
       "limit": {
         "context": 1000000,
@@ -7925,14 +7830,28 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true
+      "vision": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
     },
     {
       "id": "qwen/qwen3.8-flash",
       "name": "Qwen: Qwen3.8-Flash",
       "display_name": "Qwen: Qwen3.8-Flash",
       "type": "chat",
-      "attachment": true,
+      "attachment": false,
       "reasoning": {
         "supported": true,
         "default": true
@@ -7944,9 +7863,7 @@
       "open_weights": false,
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video"
+          "text"
         ],
         "output": [
           "text"
@@ -7955,8 +7872,7 @@
       "cost": {
         "input": 0.15,
         "output": 0.47,
-        "cache_read": 0.016,
-        "cache_write": 0.2
+        "cache_read": 0.016
       },
       "limit": {
         "context": 1000000,
@@ -7965,19 +7881,10 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
+      "vision": false,
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -7999,8 +7906,7 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -8020,18 +7926,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -8203,16 +8100,17 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "cost": {
-        "input": 5,
-        "output": 30,
-        "cache_read": 0.5
+        "input": 5.29,
+        "output": 31.74,
+        "cache_read": 0.529
       },
       "limit": {
         "context": 1000000,
@@ -8333,11 +8231,10 @@
       "type": "chat",
       "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
       "temperature": true,
-      "tool_call": true,
+      "tool_call": false,
       "knowledge": "2025-01",
       "release_date": "2026-01-29",
       "last_updated": "2026-02-13",
@@ -8349,10 +8246,6 @@
         "output": [
           "text"
         ]
-      },
-      "cost": {
-        "input": 0.1,
-        "output": 0.3
       },
       "limit": {
         "context": 256000,
@@ -8401,21 +8294,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "stepfun/step-5-preview",
@@ -8494,9 +8373,9 @@
         ]
       },
       "cost": {
-        "input": 0.14,
-        "output": 0.58,
-        "cache_read": 0.035
+        "input": 0.132,
+        "output": 0.528,
+        "cache_read": 0.033
       },
       "limit": {
         "context": 262144,
@@ -8506,18 +8385,9 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -8547,7 +8417,8 @@
       },
       "cost": {
         "input": 0.834,
-        "output": 2.501
+        "output": 2.501,
+        "cache_read": 0.042
       },
       "limit": {
         "context": 1048576,
@@ -8584,7 +8455,8 @@
       },
       "cost": {
         "input": 0.07,
-        "output": 0.281
+        "output": 0.281,
+        "cache_read": 0.003
       },
       "limit": {
         "context": 1048576,
@@ -8619,8 +8491,9 @@
         ]
       },
       "cost": {
-        "input": 1.0425,
-        "output": 3.12625
+        "input": 0.834,
+        "output": 2.501,
+        "cache_read": 0.042
       },
       "limit": {
         "context": 1048576,
@@ -8748,18 +8621,9 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -8834,7 +8698,8 @@
       },
       "cost": {
         "input": 2,
-        "output": 6
+        "output": 6,
+        "cache_read": 0.5
       },
       "limit": {
         "context": 500000,
@@ -8876,9 +8741,9 @@
         ]
       },
       "cost": {
-        "input": 2.21,
-        "output": 6.63,
-        "cache_read": 0.5525
+        "input": 2,
+        "output": 6,
+        "cache_read": 0.5
       },
       "limit": {
         "context": 500000,
@@ -9017,21 +8882,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "xiaomi/mimo-v2.6-pro",
@@ -9060,7 +8911,7 @@
         ]
       },
       "cost": {
-        "input": 0.43,
+        "input": 0.435,
         "output": 0.87,
         "cache_read": 0.0036
       },
@@ -9071,21 +8922,7 @@
       "metadata": {
         "source": "public-provider-conf"
       },
-      "vision": true,
-      "interleaved": {
-        "field": "reasoning_details"
-      },
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "vision": true
     },
     {
       "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
@@ -9230,10 +9067,8 @@
         ]
       },
       "cost": {
-        "input": 0.6,
-        "output": 2.2,
-        "cache_read": 0.11,
-        "cache_write": 0
+        "input": 1.04347826,
+        "output": 1.82608696
       },
       "limit": {
         "context": 200000,
@@ -9392,9 +9227,8 @@
         ]
       },
       "cost": {
-        "input": 0.2911,
-        "output": 1.1645,
-        "cache_read": 0.0582
+        "input": 0.45913043,
+        "output": 1.81565217
       },
       "limit": {
         "context": 200000,
@@ -9404,9 +9238,6 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -9444,9 +9275,9 @@
         ]
       },
       "cost": {
-        "input": 0.07,
-        "output": 0.4,
-        "cache_read": 0.07
+        "input": 0.13225,
+        "output": 0.529,
+        "cache_read": 0.01058
       },
       "limit": {
         "context": 200000,
@@ -9456,9 +9287,18 @@
         "source": "public-provider-conf"
       },
       "vision": false,
+      "interleaved": {
+        "field": "reasoning_details"
+      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -9538,9 +9378,9 @@
         ]
       },
       "cost": {
-        "input": 0.58,
-        "output": 2.6,
-        "cache_read": 0.14
+        "input": 0.6,
+        "output": 2.08,
+        "cache_read": 0.12
       },
       "limit": {
         "context": 200000,
@@ -9640,9 +9480,9 @@
         ]
       },
       "cost": {
-        "input": 0.8781,
-        "output": 3.5126,
-        "cache_read": 0.1903
+        "input": 1.05,
+        "output": 3.5,
+        "cache_read": 0.205
       },
       "limit": {
         "context": 200000,
@@ -9652,18 +9492,9 @@
         "source": "public-provider-conf"
       },
       "vision": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
+          "supported": true
         }
       }
     },
@@ -9734,9 +9565,9 @@
         ]
       },
       "cost": {
-        "input": 0.663,
-        "output": 1.2155,
-        "cache_read": 0.221
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
       },
       "limit": {
         "context": 1000000,
@@ -9746,9 +9577,18 @@
         "source": "public-provider-conf"
       },
       "vision": false,
+      "interleaved": {
+        "field": "reasoning_details"
+      },
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -9779,8 +9619,9 @@
         ]
       },
       "cost": {
-        "input": 0.0845,
-        "output": 0.312
+        "input": 0.075,
+        "output": 0.25,
+        "cache_read": 0.015
       },
       "limit": {
         "context": 1000000,
