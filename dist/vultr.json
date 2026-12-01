@@ -57,10 +57,58 @@
       "type": "chat"
     },
     {
-      "id": "mimo-v2.6-pro-rl",
-      "name": "MiMo-V2.6-Pro",
-      "description": "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution",
-      "family": "mimo-pro",
+      "id": "qwen3.8-flash-next",
+      "name": "Qwen3.8 Flash Next",
+      "description": "Open-weight experimental preview of the Qwen4 architecture: hybrid-attention MoE (125B total, 6B active) with vision encoder for coding, agent tasks, and image and video understanding",
+      "family": "qwen-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-27",
+      "last_updated": "2026-08-27",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.2
+      },
+      "canonical_model_id": "alibaba/qwen3.8-flash-next",
+      "display_name": "Qwen3.8 Flash Next",
+      "type": "chat"
+    },
+    {
+      "id": "nemotron-3-nano-omni-30b-a3b-reasoning",
+      "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
+      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
+      "family": "nemotron-nano",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -73,14 +121,14 @@
       ],
       "tool_call": true,
       "temperature": true,
-      "release_date": "2026-09-22",
-      "last_updated": "2026-09-22",
+      "release_date": "2026-04-28",
+      "last_updated": "2026-04-28",
       "modalities": {
         "input": [
           "text",
           "image",
-          "audio",
-          "video"
+          "video",
+          "audio"
         ],
         "output": [
           "text"
@@ -88,16 +136,21 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 262144,
+        "output": 65536
       },
       "cost": {
-        "input": 0.4,
-        "output": 0.8
+        "input": 0.1,
+        "output": 0.25
       },
-      "canonical_model_id": "xiaomi/mimo-v2.6-pro",
-      "display_name": "MiMo-V2.6-Pro",
-      "type": "chat"
+      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "display_name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
     },
     {
       "id": "deepseek-v4.1-flash",
@@ -156,6 +209,49 @@
       }
     },
     {
+      "id": "mimo-v2.6-flash-rl",
+      "name": "MiMo-V2.6-Flash",
+      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+      "family": "mimo-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "tool_call": true,
+      "temperature": true,
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.25
+      },
+      "canonical_model_id": "xiaomi/mimo-v2.6-flash",
+      "display_name": "MiMo-V2.6-Flash",
+      "type": "chat"
+    },
+    {
       "id": "glm-5.3",
       "name": "GLM-5.3",
       "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
@@ -205,145 +301,6 @@
           "supported": true
         }
       }
-    },
-    {
-      "id": "mimo-v2.6-flash-rl",
-      "name": "MiMo-V2.6-Flash",
-      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
-      "family": "mimo-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "tool_call": true,
-      "temperature": true,
-      "release_date": "2026-09-22",
-      "last_updated": "2026-09-22",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.1,
-        "output": 0.25
-      },
-      "canonical_model_id": "xiaomi/mimo-v2.6-flash",
-      "display_name": "MiMo-V2.6-Flash",
-      "type": "chat"
-    },
-    {
-      "id": "nemotron-3-nano-omni-30b-a3b-reasoning",
-      "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
-      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
-      "family": "nemotron-nano",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "tool_call": true,
-      "temperature": true,
-      "release_date": "2026-04-28",
-      "last_updated": "2026-04-28",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "audio"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0.1,
-        "output": 0.25
-      },
-      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "display_name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true
-        }
-      }
-    },
-    {
-      "id": "qwen3.8-flash-next",
-      "name": "Qwen3.8 Flash Next",
-      "description": "Open-weight experimental preview of the Qwen4 architecture: hybrid-attention MoE (125B total, 6B active) with vision encoder for coding, agent tasks, and image and video understanding",
-      "family": "qwen-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "xhigh"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-27",
-      "last_updated": "2026-08-27",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.1,
-        "output": 0.2
-      },
-      "canonical_model_id": "alibaba/qwen3.8-flash-next",
-      "display_name": "Qwen3.8 Flash Next",
-      "type": "chat"
     },
     {
       "id": "glm-5.3-flash",
@@ -437,6 +394,49 @@
       },
       "canonical_model_id": "nvidia/nemotron-3.5-content-safety",
       "display_name": "Nemotron 3.5 Content Safety",
+      "type": "chat"
+    },
+    {
+      "id": "mimo-v2.6-pro-rl",
+      "name": "MiMo-V2.6-Pro",
+      "description": "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution",
+      "family": "mimo-pro",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "tool_call": true,
+      "temperature": true,
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.4,
+        "output": 0.8
+      },
+      "canonical_model_id": "xiaomi/mimo-v2.6-pro",
+      "display_name": "MiMo-V2.6-Pro",
       "type": "chat"
     }
   ]
