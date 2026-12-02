@@ -2,7 +2,7 @@
   "id": "cheaper-inference",
   "name": "Cheaper Inference",
   "display_name": "Cheaper Inference",
-  "updated_at": "2026-12-02T04:19:17.746Z",
+  "updated_at": "2026-12-02T05:19:24.443Z",
   "models": [
     {
       "id": "ampersand-v0.1",
@@ -144,15 +144,16 @@
       "vision": false
     },
     {
-      "id": "beam-free",
-      "name": "beam-free",
-      "display_name": "beam-free",
+      "id": "beam-contributor",
+      "name": "beam-contributor",
+      "display_name": "beam-contributor",
       "type": "chat",
       "reasoning": {
         "supported": true,
         "default": true
       },
-      "tool_call": false,
+      "tool_call": true,
+      "structured_output": true,
       "modalities": {
         "input": [
           "text"
@@ -2266,6 +2267,34 @@
       "vision": true
     },
     {
+      "id": "ergo-1.0",
+      "name": "ergo-1.0",
+      "display_name": "ergo-1.0",
+      "type": "chat",
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "metadata": {
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
       "id": "flint-v1.0",
       "name": "flint-v1.0",
       "display_name": "flint-v1.0",
@@ -2625,53 +2654,6 @@
       }
     },
     {
-      "id": "gemini-2.5-pro-batch",
-      "name": "gemini-2.5-pro-batch",
-      "display_name": "gemini-2.5-pro-batch",
-      "type": "chat",
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "tool_call": false,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "limit": {
-        "context": 1048576,
-        "output": 65535
-      },
-      "metadata": {
-        "source": "public-provider-conf"
-      },
-      "vision": true,
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "default_enabled": true,
-          "mode": "budget",
-          "budget": {
-            "min": 128,
-            "max": 32768,
-            "default": -1,
-            "auto": -1,
-            "unit": "tokens"
-          },
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thought_signatures"
-          ]
-        }
-      }
-    },
-    {
       "id": "gemini-3-flash",
       "name": "gemini-3-flash",
       "display_name": "gemini-3-flash",
@@ -2847,8 +2829,7 @@
         "input": [
           "text",
           "image",
-          "audio",
-          "video"
+          "audio"
         ],
         "output": [
           "text"
@@ -4168,6 +4149,36 @@
       "limit": {
         "context": 1048576,
         "output": 131072
+      },
+      "metadata": {
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "glm-5.4",
+      "name": "glm-5.4",
+      "display_name": "glm-5.4",
+      "type": "chat",
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 262144
       },
       "metadata": {
         "source": "public-provider-conf"
@@ -7024,34 +7035,6 @@
       "vision": false
     },
     {
-      "id": "grok-4.1-fast-non-reasoning",
-      "name": "grok-4.1-fast-non-reasoning",
-      "display_name": "grok-4.1-fast-non-reasoning",
-      "type": "chat",
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": true,
-      "structured_output": true,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "limit": {
-        "context": 1000000,
-        "output": 1000000
-      },
-      "metadata": {
-        "source": "public-provider-conf"
-      },
-      "vision": true
-    },
-    {
       "id": "grok-4.1-fast-reasoning",
       "name": "grok-4.1-fast-reasoning",
       "display_name": "grok-4.1-fast-reasoning",
@@ -8305,7 +8288,7 @@
       },
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 131072
       },
       "metadata": {
         "source": "public-provider-conf"
@@ -10278,47 +10261,6 @@
       "vision": true
     },
     {
-      "id": "qwen3.5-27b",
-      "name": "qwen3.5-27b",
-      "display_name": "qwen3.5-27b",
-      "type": "chat",
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "tool_call": true,
-      "structured_output": true,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "metadata": {
-        "source": "public-provider-conf"
-      },
-      "vision": true,
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
       "id": "qwen3.5-35b-a3b",
       "name": "qwen3.5-35b-a3b",
       "display_name": "qwen3.5-35b-a3b",
@@ -10388,47 +10330,6 @@
         "source": "public-provider-conf"
       },
       "vision": true,
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "qwen3.5-9b",
-      "name": "qwen3.5-9b",
-      "display_name": "qwen3.5-9b",
-      "type": "chat",
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "tool_call": true,
-      "structured_output": true,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "metadata": {
-        "source": "public-provider-conf"
-      },
-      "vision": false,
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
@@ -11242,6 +11143,32 @@
       "limit": {
         "context": 131000,
         "output": 4000
+      },
+      "metadata": {
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
+      "id": "toolcall",
+      "name": "toolcall",
+      "display_name": "toolcall",
+      "type": "chat",
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": true,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 1000000
       },
       "metadata": {
         "source": "public-provider-conf"
