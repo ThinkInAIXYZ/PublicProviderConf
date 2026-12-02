@@ -52,7 +52,7 @@ test('uses official doc-derived seeds when API keys are missing', async () => {
     const result = await synthesizeCustomProvider();
 
     assert.equal(result.models.length, result.catalog.maxModels);
-    assert.equal(result.models.length, 63);
+    assert.equal(result.models.length, 67);
     assert.deepEqual(
       new Set(result.models.map(model => model.id)),
       new Set(result.catalog.sources.flatMap(source => source.models.map(model => model.id))),
@@ -62,12 +62,12 @@ test('uses official doc-derived seeds when API keys are missing', async () => {
       [
         ['OpenAI', 13],
         ['Anthropic', 10],
-        ['Gemini', 7],
+        ['Gemini', 10],
         ['Kimi', 7],
         ['DeepSeek', 4],
         ['Zhipu', 6],
         ['MiniMax', 4],
-        ['StepFun', 4],
+        ['StepFun', 5],
         ['Qwen', 8],
       ],
     );
@@ -495,7 +495,11 @@ test('preserves October model limits, controls, and access restrictions in gener
     assert.equal(argon.temperature, false);
     assert.deepEqual(argon.extra_capabilities?.reasoning?.level_options, ['low', 'medium', 'high']);
     assert.equal(argon.extra_capabilities?.reasoning?.level, 'medium');
-    assert.equal(argon.metadata?.pricingValidUntil, '2026-11-30');
+    assert.equal(argon.metadata?.pricingBasis, 'standard');
+    assert.equal(argon.metadata?.pricingValidUntil, undefined);
+    assert.deepEqual(argon.cost, { input: 4, output: 20, cache_read: 0.2 });
+    assert.equal(argon.release_date, '2026-10-13');
+    assert.deepEqual(argon.metadata?.availability, ['api', 'paid-tier']);
 
     for (const id of ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed']) {
       const model = getModel(id);
@@ -596,7 +600,7 @@ test('preserves November model pricing, controls, and access restrictions in gen
   });
 });
 
-test('preserves GLM-5.4 coding-plan capabilities in generated output', async () => {
+test('preserves GLM-5.4 public API capabilities and pricing in generated output', async () => {
   await withoutApiKeys(async () => {
     const result = await synthesizeCustomProvider();
     const providerInfo = createProviderInfo('custom-provider', 'custom provider', result.models);
@@ -619,10 +623,11 @@ test('preserves GLM-5.4 coding-plan capabilities in generated output', async () 
     assert.equal(model.extra_capabilities?.reasoning?.effort, 'max');
     assert.equal(model.extra_capabilities?.reasoning?.default_enabled, true);
     assert.deepEqual(model.extra_capabilities?.reasoning?.continuation, ['thinking_blocks']);
-    assert.equal(model.cost, undefined);
+    assert.deepEqual(model.cost, { input: 1.4, output: 4.4, cache_read: 0.26, cache_write: 0 });
     assert.equal(model.release_date, '2026-11-23');
-    assert.equal(model.metadata?.apiStatus, 'coding-plan-only');
-    assert.deepEqual(model.metadata?.availability, ['glm-coding-plan']);
+    assert.equal(model.last_updated, '2026-12-02');
+    assert.equal(model.metadata?.apiStatus, 'active');
+    assert.deepEqual(model.metadata?.availability, ['api', 'glm-coding-plan']);
   });
 });
 
@@ -693,6 +698,110 @@ test('preserves GPT-6.2 limits, reasoning controls, and pricing in generated out
       ));
       assert.ok(notes.some(note => note.includes('prefix edits')));
     }
+  });
+});
+
+test('preserves Gemini 4 Carbon, Neon, and Hydrogen capabilities in generated output', async () => {
+  await withoutApiKeys(async () => {
+    const result = await synthesizeCustomProvider();
+    const providerInfo = createProviderInfo('custom-provider', 'custom provider', result.models);
+    JsonValidator.validateProviderInfo(providerInfo);
+    const provider = createModelsDevProvider(providerInfo);
+    applyReasoningPortraits({ providers: { [provider.id]: provider } });
+    const getModel = (id: string) => {
+      const model = provider.models.find(item => item.id === id);
+      assert.ok(model, `Missing selected model: ${id}`);
+      return model;
+    };
+
+    const carbon = getModel('gemini-4-carbon');
+    assert.equal(carbon.limit?.context, 1048576);
+    assert.equal(carbon.limit?.output, 65536);
+    assert.equal(carbon.vision, true);
+    assert.equal(carbon.attachment, true);
+    assert.equal(carbon.tool_call, true);
+    assert.equal(carbon.structured_output, true);
+    assert.equal(carbon.temperature, false);
+    assert.deepEqual(carbon.modalities, { input: ['text', 'image', 'video', 'audio', 'pdf'], output: ['text'] });
+    assert.deepEqual(carbon.cost, { input: 4, output: 20, cache_read: 0.2 });
+    assert.equal(carbon.knowledge, '2026-03');
+    assert.equal(carbon.release_date, '2026-11-10');
+    assert.equal(carbon.last_updated, '2026-12-01');
+    assert.equal(carbon.open_weights, false);
+    assert.deepEqual(carbon.reasoning_options, [{ type: 'effort', values: ['low', 'medium', 'high'] }]);
+    assert.equal(carbon.extra_capabilities?.reasoning?.mode, 'level');
+    assert.equal(carbon.extra_capabilities?.reasoning?.level, 'medium');
+    assert.deepEqual(carbon.extra_capabilities?.reasoning?.level_options, ['low', 'medium', 'high']);
+    assert.deepEqual(carbon.extra_capabilities?.reasoning?.continuation, ['thought_signatures']);
+    assert.equal(carbon.metadata?.pricingBasis, 'standard');
+    assert.deepEqual(carbon.metadata?.availability, ['api', 'paid-tier']);
+
+    const neon = getModel('gemini-4-neon');
+    assert.equal(neon.limit?.context, 1048576);
+    assert.equal(neon.limit?.output, 65536);
+    assert.deepEqual(neon.cost, { input: 3, output: 15, cache_read: 0.15 });
+    assert.equal(neon.knowledge, '2026-03');
+    assert.equal(neon.release_date, '2026-11-18');
+    assert.equal(neon.temperature, false);
+    assert.deepEqual(neon.modalities, { input: ['text', 'image', 'video', 'audio', 'pdf'], output: ['text'] });
+    assert.deepEqual(neon.reasoning_options, [{ type: 'effort', values: ['low', 'medium', 'high', 'xhigh'] }]);
+    assert.equal(neon.extra_capabilities?.reasoning?.level, 'high');
+    assert.deepEqual(neon.extra_capabilities?.reasoning?.level_options, ['low', 'medium', 'high', 'xhigh']);
+    assert.deepEqual(neon.metadata?.availability, ['api', 'paid-tier']);
+
+    const hydrogen = getModel('gemini-4-hydrogen');
+    assert.equal(hydrogen.limit?.context, 1048576);
+    assert.equal(hydrogen.limit?.output, 65536);
+    assert.deepEqual(hydrogen.cost, { input: 0.75, output: 3.75, cache_read: 0.0375 });
+    assert.equal(hydrogen.knowledge, '2026-03');
+    assert.equal(hydrogen.release_date, '2026-11-12');
+    assert.equal(hydrogen.temperature, false);
+    assert.deepEqual(hydrogen.modalities, { input: ['text', 'image', 'video', 'audio', 'pdf'], output: ['text'] });
+    assert.deepEqual(hydrogen.reasoning_options, [{ type: 'effort', values: ['low', 'medium', 'high', 'xhigh'] }]);
+    assert.equal(hydrogen.extra_capabilities?.reasoning?.level, 'high');
+    assert.deepEqual(hydrogen.extra_capabilities?.reasoning?.level_options, ['low', 'medium', 'high', 'xhigh']);
+    assert.deepEqual(hydrogen.metadata?.availability, ['api', 'free-tier', 'paid-tier']);
+  });
+});
+
+test('preserves Step 5 GA capabilities and pricing in generated output', async () => {
+  await withoutApiKeys(async () => {
+    const result = await synthesizeCustomProvider();
+    const providerInfo = createProviderInfo('custom-provider', 'custom provider', result.models);
+    JsonValidator.validateProviderInfo(providerInfo);
+    const provider = createModelsDevProvider(providerInfo);
+    applyReasoningPortraits({ providers: { [provider.id]: provider } });
+
+    const model = provider.models.find(item => item.id === 'step-5');
+    assert.ok(model);
+    assert.equal(model.limit?.context, 1000000);
+    assert.equal(model.limit?.output, 64000);
+    assert.equal(model.vision, true);
+    assert.equal(model.attachment, true);
+    assert.equal(model.tool_call, true);
+    assert.equal(model.structured_output, true);
+    assert.deepEqual(model.modalities, { input: ['text', 'image', 'video'], output: ['text'] });
+    assert.deepEqual(model.cost, { input: 1, output: 2.7, cache_read: 0.1 });
+    assert.equal(model.release_date, '2026-12-01');
+    assert.equal(model.last_updated, '2026-12-01');
+    assert.equal(model.open_weights, undefined);
+    assert.equal(model.knowledge, undefined);
+    assert.deepEqual(model.reasoning, { supported: true, default: true });
+    assert.deepEqual(model.reasoning_options, [
+      { type: 'effort', values: ['low', 'medium', 'high', 'xhigh', 'max'] },
+    ]);
+    const portrait = model.extra_capabilities?.reasoning;
+    assert.equal(portrait?.mode, 'effort');
+    assert.equal(portrait?.default_enabled, true);
+    assert.equal(portrait?.effort, undefined);
+    assert.deepEqual(portrait?.effort_options, ['low', 'medium', 'high', 'xhigh', 'max']);
+    assert.equal(model.metadata?.lifecycle, 'active');
+    assert.equal(model.metadata?.apiStatus, undefined);
+
+    const preview = provider.models.find(item => item.id === 'step-5-preview');
+    assert.ok(preview);
+    assert.equal(preview.metadata?.lifecycle, 'preview');
+    assert.deepEqual(preview.extra_capabilities?.reasoning?.effort_options, ['low', 'medium', 'high']);
   });
 });
 
