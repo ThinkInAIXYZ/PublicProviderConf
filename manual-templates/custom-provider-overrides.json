@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-23T00:00:00.000Z",
-  "maxModels": 63,
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "maxModels": 67,
   "provider": {
     "id": "custom-provider",
     "name": "custom provider",
@@ -797,7 +797,7 @@
           "toolCall": true,
           "structuredOutput": true,
           "releaseDate": "2026-09-22",
-          "lastUpdated": "2026-09-22",
+          "lastUpdated": "2026-12-02",
           "openWeights": false,
           "modalities": { "input": ["text", "image", "pdf"], "output": ["text"] },
           "cost": { "input": 4, "output": 20, "cacheRead": 0.2, "cacheWrite": 5 },
@@ -806,6 +806,8 @@
               "supported": true,
               "default_enabled": true,
               "mode": "effort",
+              "effort": "high",
+              "effort_options": ["low", "medium", "high", "xhigh", "max"],
               "interleaved": true,
               "summaries": true,
               "visibility": "omitted",
@@ -1037,10 +1039,148 @@
         "https://ai.google.dev/gemini-api/docs/latest-model",
         "https://ai.google.dev/gemini-api/docs/pricing",
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
-        "https://ai.google.dev/gemini-api/docs/latest-model",
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+        "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-carbon",
+        "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-hydrogen",
+        "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon",
+        "https://ai.google.dev/gemini-api/docs/changelog",
         "https://ai.google.dev/gemini-api/docs/long-decode"
       ],
       "models": [
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "family": "gemini",
+          "contextLength": 1048576,
+          "maxTokens": 65536,
+          "vision": true,
+          "functionCall": true,
+          "reasoning": { "supported": true, "default": true },
+          "attachment": true,
+          "temperature": false,
+          "toolCall": true,
+          "structuredOutput": true,
+          "reasoningOptions": [
+            { "type": "effort", "values": ["low", "medium", "high"] }
+          ],
+          "knowledge": "2026-03",
+          "releaseDate": "2026-11-10",
+          "lastUpdated": "2026-12-01",
+          "openWeights": false,
+          "modalities": { "input": ["text", "image", "video", "audio", "pdf"], "output": ["text"] },
+          "cost": { "input": 4, "output": 20, "cacheRead": 0.2 },
+          "extraCapabilities": {
+            "reasoning": {
+              "supported": true,
+              "default_enabled": true,
+              "mode": "level",
+              "level": "medium",
+              "level_options": ["low", "medium", "high"],
+              "summaries": true,
+              "visibility": "summary",
+              "continuation": ["thought_signatures"],
+              "notes": ["Thinking level defaults to medium and accepts low, medium, and high."]
+            }
+          },
+          "metadata": {
+            "selection": ["latest", "frontier", "multimodal", "reasoning"],
+            "lifecycle": "active",
+            "pricingBasis": "standard",
+            "availability": ["api", "paid-tier"],
+            "notes": ["The 1048576-token context window is shared by input, thinking, and output. Synchronous output is limited to 65536 tokens; background long decode can use the remaining context.", "Temperature, top_p, and top_k are ignored. Only implicit caching is supported.", "Introductory pricing ended on November 30, 2026; standard paid-tier rates apply from December 1, 2026."]
+          },
+          "selectionRank": 1
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "family": "gemini",
+          "contextLength": 1048576,
+          "maxTokens": 65536,
+          "vision": true,
+          "functionCall": true,
+          "reasoning": { "supported": true, "default": true },
+          "attachment": true,
+          "temperature": false,
+          "toolCall": true,
+          "structuredOutput": true,
+          "reasoningOptions": [
+            { "type": "effort", "values": ["low", "medium", "high", "xhigh"] }
+          ],
+          "knowledge": "2026-03",
+          "releaseDate": "2026-11-18",
+          "lastUpdated": "2026-11-18",
+          "openWeights": false,
+          "modalities": { "input": ["text", "image", "video", "audio", "pdf"], "output": ["text"] },
+          "cost": { "input": 3, "output": 15, "cacheRead": 0.15 },
+          "extraCapabilities": {
+            "reasoning": {
+              "supported": true,
+              "default_enabled": true,
+              "mode": "level",
+              "level": "high",
+              "level_options": ["low", "medium", "high", "xhigh"],
+              "summaries": true,
+              "visibility": "summary",
+              "continuation": ["thought_signatures"],
+              "notes": ["Thinking level defaults to high and accepts low, medium, high, and xhigh; minimal is unsupported."]
+            }
+          },
+          "metadata": {
+            "selection": ["latest", "frontier", "coding", "multimodal", "reasoning"],
+            "lifecycle": "active",
+            "pricingBasis": "standard",
+            "availability": ["api", "paid-tier"],
+            "notes": ["The 1048576-token context window is shared by input, thinking, and output. Synchronous output is limited to 65536 tokens; background long decode can use the remaining context.", "Temperature, top_p, and top_k are ignored. Only implicit caching is supported."]
+          },
+          "selectionRank": 1
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "family": "gemini",
+          "contextLength": 1048576,
+          "maxTokens": 65536,
+          "vision": true,
+          "functionCall": true,
+          "reasoning": { "supported": true, "default": true },
+          "attachment": true,
+          "temperature": false,
+          "toolCall": true,
+          "structuredOutput": true,
+          "reasoningOptions": [
+            { "type": "effort", "values": ["low", "medium", "high", "xhigh"] }
+          ],
+          "knowledge": "2026-03",
+          "releaseDate": "2026-11-12",
+          "lastUpdated": "2026-11-12",
+          "openWeights": false,
+          "modalities": { "input": ["text", "image", "video", "audio", "pdf"], "output": ["text"] },
+          "cost": { "input": 0.75, "output": 3.75, "cacheRead": 0.0375 },
+          "extraCapabilities": {
+            "reasoning": {
+              "supported": true,
+              "default_enabled": true,
+              "mode": "level",
+              "level": "high",
+              "level_options": ["low", "medium", "high", "xhigh"],
+              "summaries": true,
+              "visibility": "summary",
+              "continuation": ["thought_signatures"],
+              "notes": ["Thinking level defaults to high and accepts low, medium, high, and xhigh; minimal is unsupported."]
+            }
+          },
+          "metadata": {
+            "selection": ["latest", "fast", "coding", "multimodal", "reasoning"],
+            "lifecycle": "active",
+            "pricingBasis": "standard",
+            "availability": ["api", "free-tier", "paid-tier"],
+            "notes": ["The 1048576-token context window is shared by input, thinking, and output. Synchronous output is limited to 65536 tokens; background long decode can use the remaining context.", "Temperature, top_p, and top_k are ignored. Only implicit caching is supported."]
+          },
+          "selectionRank": 1
+        },
         {
           "id": "gemini-3.8-flash",
           "name": "Gemini 3.8 Flash",
@@ -1292,10 +1432,11 @@
           "toolCall": true,
           "structuredOutput": true,
           "reasoningOptions": [{"type": "effort", "values": ["low", "medium", "high"]}],
-          "lastUpdated": "2026-10-27",
+          "releaseDate": "2026-10-13",
+          "lastUpdated": "2026-12-01",
           "openWeights": false,
           "modalities": {"input": ["text", "image", "video", "audio", "pdf"], "output": ["text"]},
-          "cost": {"input": 2, "output": 10, "cacheRead": 0.1},
+          "cost": {"input": 4, "output": 20, "cacheRead": 0.2},
           "extraCapabilities": {
             "reasoning": {
               "supported": true,
@@ -1317,7 +1458,7 @@
               ]
             }
           },
-          "metadata": {"selection": ["latest", "frontier", "multimodal", "reasoning"], "lifecycle": "active", "pricingBasis": "standard-introductory", "pricingValidUntil": "2026-11-30", "notes": ["The 1048576-token context window is shared by input, thinking, and output. Synchronous output is limited to 65536 tokens; background long decode can use the remaining context.", "Temperature, top_p, and top_k are ignored. Only implicit caching is supported.", "Introductory pricing through November 30, 2026 is $2 input / $10 output with $0.10 cached input; from December 1, 2026 it is $4 / $20 with $0.20 cached input."]},
+          "metadata": { "selection": ["frontier", "multimodal", "reasoning"], "lifecycle": "active", "pricingBasis": "standard", "availability": ["api", "paid-tier"], "notes": ["The 1048576-token context window is shared by input, thinking, and output. Synchronous output is limited to 65536 tokens; background long decode can use the remaining context.", "Temperature, top_p, and top_k are ignored. Only implicit caching is supported.", "Introductory pricing ended on November 30, 2026; standard paid-tier rates apply from December 1, 2026."] },
           "selectionRank": 1
         }
       ]
@@ -1743,6 +1884,7 @@
       "id": "zhipu",
       "displayName": "Zhipu",
       "docs": [
+        "https://docs.z.ai/guides/llm/glm-5.4",
         "https://docs.z.ai/guides/llm/glm-5.3",
         "https://docs.z.ai/guides/vlm/glm-5.3-flash",
         "https://docs.z.ai/guides/llm/glm-5.2",
@@ -1764,9 +1906,10 @@
           "toolCall": true,
           "structuredOutput": true,
           "releaseDate": "2026-11-23",
-          "lastUpdated": "2026-11-23",
+          "lastUpdated": "2026-12-02",
           "openWeights": false,
           "modalities": { "input": ["text", "image", "video", "pdf"], "output": ["text"] },
+          "cost": { "input": 1.4, "output": 4.4, "cacheRead": 0.26, "cacheWrite": 0 },
           "interleaved": { "field": "reasoning_content" },
           "extraCapabilities": {
             "reasoning": {
@@ -1779,15 +1922,15 @@
               "summaries": true,
               "visibility": "summary",
               "continuation": ["thinking_blocks"],
-              "notes": ["Thinking cannot be disabled; reasoning_effort defaults to max. Set thinking.clear_thinking to false to preserve reasoning across turns.", "Public Z.AI documentation had not yet listed GLM-5.4 when this entry was added; capabilities follow the coding-plan model listing."]
+              "notes": ["Thinking cannot be disabled; reasoning_effort defaults to max. Set thinking.clear_thinking to false to preserve reasoning across turns.", "The public Z.AI model guide recommends reasoning_effort max; the effort list follows the shared GLM-5.3 parameter settings."]
             }
           },
           "metadata": {
             "selection": ["latest", "frontier", "multimodal", "coding", "long-context"],
             "lifecycle": "active",
-            "apiStatus": "coding-plan-only",
-            "availability": ["glm-coding-plan"],
-            "notes": ["Available to GLM Coding Plan users. Z.AI had not published a public pay-as-you-go price or a dedicated model guide when this entry was added, so cost is intentionally omitted."]
+            "apiStatus": "active",
+            "availability": ["api", "glm-coding-plan"],
+            "notes": ["Available through the Z.AI pay-as-you-go API and the GLM Coding Plan.", "Cached input storage is limited-time free; the official pricing page lists no separate cache-write charge."]
           },
           "selectionRank": 1,
           "reasoningOptions": [
@@ -2165,6 +2308,7 @@
       "id": "stepfun",
       "displayName": "StepFun",
       "docs": [
+        "https://platform.stepfun.ai/docs/en/guides/models/step-5",
         "https://platform.stepfun.ai/docs/en/guides/models/step-5-preview",
         "https://platform.stepfun.ai/docs/en/guides/models/step-3.7-flash",
         "https://platform.stepfun.ai/docs/en/guides/models/step-3.5-flash",
@@ -2174,6 +2318,38 @@
         "https://huggingface.co/stepfun-ai/Step-3.7-Flash"
       ],
       "models": [
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "family": "step",
+          "contextLength": 1000000,
+          "maxTokens": 64000,
+          "vision": true,
+          "functionCall": true,
+          "reasoning": { "supported": true, "default": true },
+          "attachment": true,
+          "temperature": true,
+          "toolCall": true,
+          "structuredOutput": true,
+          "reasoningOptions": [
+            { "type": "effort", "values": ["low", "medium", "high", "xhigh", "max"] }
+          ],
+          "releaseDate": "2026-12-01",
+          "lastUpdated": "2026-12-01",
+          "modalities": { "input": ["text", "image", "video"], "output": ["text"] },
+          "cost": { "input": 1, "output": 2.7, "cacheRead": 0.1 },
+          "extraCapabilities": {
+            "reasoning": {
+              "supported": true,
+              "default_enabled": true,
+              "mode": "effort",
+              "effort_options": ["low", "medium", "high", "xhigh", "max"],
+              "notes": ["The API returns reasoning by default; reasoning_format=deepseek-style switches the response field to reasoning_content.", "Reasoning effort accepts low, medium, high, xhigh, and max via reasoning_effort (Chat Completions), output_config.effort (Messages), or reasoning.effort (Responses). Official docs recommend medium without declaring it the API default."]
+            }
+          },
+          "metadata": { "selection": ["latest", "frontier", "multimodal", "agentic", "long-context"], "lifecycle": "active", "notes": ["The official model card limits maximum output to 64K tokens.", "Structured output supports JSON Mode and JSON Schema. Chat Completions, Messages, and Responses APIs are supported.", "Cache-miss input billing includes writing new content to the cache; output tokens include both the reasoning process and the final answer."] },
+          "selectionRank": 1
+        },
         {
           "id": "step-5-preview",
           "name": "Step 5 Preview",
@@ -2203,7 +2379,7 @@
               "notes": ["The API returns reasoning by default; reasoning_format=deepseek-style switches the response field to reasoning_content."]
             }
           },
-          "metadata": {"selection": ["latest", "frontier", "multimodal", "agentic", "long-context"], "lifecycle": "preview", "notes": ["The official model card limits maximum output to 64k tokens; the generic API description of max_tokens=INF does not override this model-specific ceiling.", "Cache-miss input billing includes writing new content to the cache; output tokens include both the reasoning process and the final answer."]},
+          "metadata": { "selection": ["frontier", "multimodal", "agentic", "long-context"], "lifecycle": "preview", "notes": ["The official model card limits maximum output to 64k tokens; the generic API description of max_tokens=INF does not override this model-specific ceiling.", "Cache-miss input billing includes writing new content to the cache; output tokens include both the reasoning process and the final answer.", "The GA step-5 model launched on December 1, 2026; no retirement date has been announced for this preview endpoint."] },
           "selectionRank": 1
         },
         {
