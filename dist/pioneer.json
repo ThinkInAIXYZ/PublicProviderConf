@@ -6,17 +6,99 @@
   "display_name": "Pioneer",
   "models": [
     {
-      "id": "fastino/gliner2.5-base-v1",
-      "name": "GLiNER 2.5 Base",
-      "description": "English boundary NER and structured extraction with LoRA fine-tuning.",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "name": "Nemotron 3.5 Super VL 120B A12B",
+      "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
+      "family": "nemotron-super",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "temperature": true,
+      "release_date": "2026-10-15",
+      "last_updated": "2026-10-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 4096
+      },
+      "cost": {
+        "input": 0.08,
+        "output": 0.45,
+        "cache_read": 0.04,
+        "cache_write": 0.08
+      },
+      "canonical_model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "display_name": "Nemotron 3.5 Super VL 120B A12B",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "name": "Nemotron 3.5 Lightning 30B A3B",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "family": "nemotron-lightning",
       "attachment": false,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
-      "tool_call": false,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-08-24",
-      "last_updated": "2026-08-24",
+      "knowledge": "2025-09",
+      "release_date": "2026-08-11",
+      "last_updated": "2026-08-11",
       "modalities": {
         "input": [
           "text"
@@ -27,17 +109,29 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 4096,
+        "context": 65536,
         "output": 4096
       },
       "cost": {
-        "input": 0.03,
-        "output": 0,
-        "cache_read": 0.03,
-        "cache_write": 0.03
+        "input": 0.07,
+        "output": 0.2,
+        "cache_read": 0.035,
+        "cache_write": 0.07
       },
-      "display_name": "GLiNER 2.5 Base",
-      "type": "chat"
+      "canonical_model_id": "nvidia/nemotron-3.5-lightning",
+      "display_name": "Nemotron 3.5 Lightning 30B A3B",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
     },
     {
       "id": "fastino/gliner2-base-v1",
@@ -74,17 +168,17 @@
       "type": "chat"
     },
     {
-      "id": "fastino/gliner2-multi-large-v1",
-      "name": "GLiNER2 Multi Large",
-      "description": "High-accuracy multilingual NER and span extraction.",
+      "id": "fastino/gliner2.5-multi-v1",
+      "name": "GLiNER 2.5 Multi",
+      "description": "Multilingual boundary NER and span extraction; non-trainable encoder.",
       "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
       "temperature": true,
-      "release_date": "2025-11-30",
-      "last_updated": "2025-11-30",
+      "release_date": "2026-08-24",
+      "last_updated": "2026-08-24",
       "modalities": {
         "input": [
           "text"
@@ -95,8 +189,8 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 8192,
-        "output": 8192
+        "context": 4096,
+        "output": 4096
       },
       "cost": {
         "input": 0.03,
@@ -104,7 +198,7 @@
         "cache_read": 0.03,
         "cache_write": 0.03
       },
-      "display_name": "GLiNER2 Multi Large",
+      "display_name": "GLiNER 2.5 Multi",
       "type": "chat"
     },
     {
@@ -176,17 +270,17 @@
       "type": "chat"
     },
     {
-      "id": "fastino/gliner2.5-multi-v1",
-      "name": "GLiNER 2.5 Multi",
-      "description": "Multilingual boundary NER and span extraction; non-trainable encoder.",
+      "id": "fastino/gliner2-privacy-filter-PII-multi",
+      "name": "GLiNER2 Privacy Filter PII (Multi)",
+      "description": "Multilingual PII entity detection across 40+ languages; non-trainable encoder.",
       "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
       "temperature": true,
-      "release_date": "2026-08-24",
-      "last_updated": "2026-08-24",
+      "release_date": "2026-04-30",
+      "last_updated": "2026-04-30",
       "modalities": {
         "input": [
           "text"
@@ -197,8 +291,8 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 4096,
-        "output": 4096
+        "context": 8192,
+        "output": 8192
       },
       "cost": {
         "input": 0.03,
@@ -206,7 +300,7 @@
         "cache_read": 0.03,
         "cache_write": 0.03
       },
-      "display_name": "GLiNER 2.5 Multi",
+      "display_name": "GLiNER2 Privacy Filter PII (Multi)",
       "type": "chat"
     },
     {
@@ -278,40 +372,6 @@
       "type": "chat"
     },
     {
-      "id": "fastino/gliner2-privacy-filter-PII-multi",
-      "name": "GLiNER2 Privacy Filter PII (Multi)",
-      "description": "Multilingual PII entity detection across 40+ languages; non-trainable encoder.",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-04-30",
-      "last_updated": "2026-04-30",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "cost": {
-        "input": 0.03,
-        "output": 0,
-        "cache_read": 0.03,
-        "cache_write": 0.03
-      },
-      "display_name": "GLiNER2 Privacy Filter PII (Multi)",
-      "type": "chat"
-    },
-    {
       "id": "fastino/gliguard-LLMGuardrails-300M",
       "name": "GLiGuard LLM Guardrails 300M",
       "description": "LLM safety, PII, and adversarial-attack guardrails; 300M-param encoder.",
@@ -346,35 +406,17 @@
       "type": "chat"
     },
     {
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-      "name": "Nemotron 3.5 Lightning 30B A3B",
-      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
-      "family": "nemotron-lightning",
+      "id": "fastino/gliner2.5-base-v1",
+      "name": "GLiNER 2.5 Base",
+      "description": "English boundary NER and structured extraction with LoRA fine-tuning.",
       "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "knowledge": "2025-09",
-      "release_date": "2026-08-11",
-      "last_updated": "2026-08-11",
+      "release_date": "2026-08-24",
+      "last_updated": "2026-08-24",
       "modalities": {
         "input": [
           "text"
@@ -385,63 +427,33 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 65536,
+        "context": 4096,
         "output": 4096
       },
       "cost": {
-        "input": 0.07,
-        "output": 0.2,
-        "cache_read": 0.035,
-        "cache_write": 0.07
+        "input": 0.03,
+        "output": 0,
+        "cache_read": 0.03,
+        "cache_write": 0.03
       },
-      "canonical_model_id": "nvidia/nemotron-3.5-lightning",
-      "display_name": "Nemotron 3.5 Lightning 30B A3B",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "display_name": "GLiNER 2.5 Base",
+      "type": "chat"
     },
     {
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "name": "Nemotron 3.5 Super VL 120B A12B",
-      "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
-      "family": "nemotron-super",
-      "attachment": true,
+      "id": "fastino/gliner2-multi-large-v1",
+      "name": "GLiNER2 Multi Large",
+      "description": "High-accuracy multilingual NER and span extraction.",
+      "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
+      "tool_call": false,
       "temperature": true,
-      "release_date": "2026-10-15",
-      "last_updated": "2026-10-15",
+      "release_date": "2025-11-30",
+      "last_updated": "2025-11-30",
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video"
+          "text"
         ],
         "output": [
           "text"
@@ -449,29 +461,17 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 262144,
-        "output": 4096
+        "context": 8192,
+        "output": 8192
       },
       "cost": {
-        "input": 0.08,
-        "output": 0.45,
-        "cache_read": 0.04,
-        "cache_write": 0.08
+        "input": 0.03,
+        "output": 0,
+        "cache_read": 0.03,
+        "cache_write": 0.03
       },
-      "canonical_model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-      "display_name": "Nemotron 3.5 Super VL 120B A12B",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "display_name": "GLiNER2 Multi Large",
+      "type": "chat"
     }
   ]
 }
