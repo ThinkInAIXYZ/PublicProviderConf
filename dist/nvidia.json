@@ -6,80 +6,79 @@
   "display_name": "Nvidia",
   "models": [
     {
-      "id": "google/google-paligemma",
-      "name": "paligemma",
-      "description": "Vision-language model for answering questions about images and text",
-      "attachment": true,
+      "id": "qwen/qwen-image",
+      "type": "image",
+      "name": "Qwen Image",
+      "description": "Text-to-image foundation model with multilingual text rendering",
+      "family": "qwen-image",
+      "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
-      "temperature": true,
-      "release_date": "2024-05-14",
-      "last_updated": "2024-08-26",
+      "structured_output": false,
+      "temperature": false,
+      "release_date": "2025-08-07",
+      "last_updated": "2025-08-07",
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
-          "text"
+          "image"
         ]
       },
-      "open_weights": true,
+      "open_weights": false,
       "limit": {
-        "context": 128000,
+        "context": 8192,
         "output": 8192
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "display_name": "paligemma",
-      "type": "chat"
+      "display_name": "Qwen Image"
     },
     {
-      "id": "poolside/laguna-xs-2.1",
-      "name": "Laguna XS 2.1",
-      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
-      "family": "laguna-xs",
-      "attachment": false,
+      "id": "qwen/qwen-image-edit",
+      "type": "image",
+      "name": "Qwen Image Edit",
+      "description": "Image editing model with multilingual text editing and subject consistency",
+      "family": "qwen-image",
+      "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [],
-      "tool_call": true,
+      "tool_call": false,
       "structured_output": false,
-      "temperature": true,
-      "release_date": "2026-07-02",
-      "last_updated": "2026-07-02",
+      "temperature": false,
+      "release_date": "2025-08-19",
+      "last_updated": "2025-08-19",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
-          "text"
+          "image"
         ]
       },
-      "open_weights": true,
+      "open_weights": false,
       "limit": {
-        "context": 262144,
-        "output": 16384
+        "context": 8192,
+        "output": 8192
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "poolside/laguna-xs-2.1",
-      "display_name": "Laguna XS 2.1",
-      "type": "chat"
+      "display_name": "Qwen Image Edit"
     },
     {
-      "id": "stepfun-ai/step-5-preview",
-      "name": "Step 5 Preview",
-      "description": "StepFun's next-generation flagship base model for coding and professional knowledge work, with native text, image, and video input and a 1M-token context window",
-      "family": "step",
+      "id": "mistralai/mistral-large-4-1t-a52b",
+      "name": "Mistral Large 4",
+      "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
+      "family": "mistral-large",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -90,12 +89,7 @@
           "type": "effort",
           "values": [
             "none",
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
+            "high"
           ]
         }
       ],
@@ -103,10 +97,10 @@
       "interleaved": {
         "field": "reasoning_content"
       },
-      "structured_output": false,
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-09-16",
-      "last_updated": "2026-09-20",
+      "release_date": "2026-10-05",
+      "last_updated": "2026-10-05",
       "modalities": {
         "input": [
           "text",
@@ -118,16 +112,77 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1048576,
-        "input": 1048576,
-        "output": 1048576
+        "context": 262144,
+        "output": 262144
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "stepfun/step-5-preview",
-      "display_name": "Step 5 Preview",
+      "canonical_model_id": "mistral/mistral-large-4",
+      "display_name": "Mistral Large 4",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -140,41 +195,6 @@
           "visibility": "summary"
         }
       }
-    },
-    {
-      "id": "openai/whisper-large-v3",
-      "type": "transcription",
-      "name": "Whisper Large v3",
-      "description": "Open Whisper checkpoint for robust multilingual transcription and captioning",
-      "family": "whisper",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "knowledge": "2023-09",
-      "release_date": "2023-11-06",
-      "last_updated": "2023-11-06",
-      "modalities": {
-        "input": [
-          "audio"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 448,
-        "output": 448
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "openai/whisper-large-v3",
-      "display_name": "Whisper Large v3"
     },
     {
       "id": "minimaxai/minimax-m3.1-flash",
@@ -241,174 +261,24 @@
       }
     },
     {
-      "id": "black-forest-labs/flux.1-dev",
-      "type": "image",
-      "name": "FLUX.1-dev",
-      "description": "Open-weight FLUX.1 text-to-image model for high-quality guidance-distilled generation",
-      "family": "flux-dev",
+      "id": "poolside/laguna-xs-2.1",
+      "name": "Laguna XS 2.1",
+      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
+      "family": "laguna-xs",
       "attachment": false,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
-      "tool_call": false,
-      "temperature": false,
-      "knowledge": "2024-08",
-      "release_date": "2024-08-01",
-      "last_updated": "2024-08-01",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-1-dev",
-      "display_name": "FLUX.1-dev"
-    },
-    {
-      "id": "black-forest-labs/flux_2-klein-4b",
-      "type": "image",
-      "name": "FLUX.2 Klein 4B",
-      "description": "Fast 4B open-weight image generation and editing model",
-      "family": "flux-klein",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "knowledge": "2025-06",
-      "release_date": "2026-01-15",
-      "last_updated": "2026-01-15",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-2-klein-4b",
-      "display_name": "FLUX.2 Klein 4B"
-    },
-    {
-      "id": "black-forest-labs/flux_1-schnell",
-      "type": "image",
-      "name": "FLUX.1-schnell",
-      "description": "Fast few-step FLUX.1 text-to-image model under Apache 2.0",
-      "family": "flux-schnell",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
+      "reasoning_options": [],
+      "tool_call": true,
       "structured_output": false,
-      "temperature": false,
-      "knowledge": "2024-07",
-      "release_date": "2024-08-01",
-      "last_updated": "2024-08-01",
+      "temperature": true,
+      "release_date": "2026-07-02",
+      "last_updated": "2026-07-02",
       "modalities": {
         "input": [
           "text"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-1-schnell",
-      "display_name": "FLUX.1-schnell"
-    },
-    {
-      "id": "black-forest-labs/flux_1-kontext-dev",
-      "type": "image",
-      "name": "FLUX.1-Kontext-dev",
-      "description": "Open-weight FLUX.1 Kontext model for instruction-based image editing",
-      "family": "flux-kontext-dev",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2025-05-29",
-      "last_updated": "2025-05-29",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-kontext-dev"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-1-kontext-dev",
-      "display_name": "FLUX.1-Kontext-dev"
-    },
-    {
-      "id": "nvidia/synthetic-video-detector",
-      "name": "synthetic-video-detector",
-      "description": "Detects AI-generated (synthetic) video",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-04-16",
-      "last_updated": "2026-04-16",
-      "modalities": {
-        "input": [
-          "video"
         ],
         "output": [
           "text"
@@ -416,14 +286,15 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 262144,
+        "output": 16384
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "display_name": "synthetic-video-detector",
+      "canonical_model_id": "poolside/laguna-xs-2.1",
+      "display_name": "Laguna XS 2.1",
       "type": "chat"
     },
     {
@@ -457,6 +328,60 @@
       },
       "display_name": "studiovoice",
       "type": "chat"
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "name": "Nemotron 3 Nano Omni",
+      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
+      "family": "nemotron-nano",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens",
+          "min": -1,
+          "max": 32768
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-04-28",
+      "last_updated": "2026-04-28",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 256000,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "display_name": "Nemotron 3 Nano Omni",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
     },
     {
       "id": "nvidia/riva-translate-4b-instruct-v2",
@@ -547,38 +472,6 @@
       }
     },
     {
-      "id": "nvidia/active-speaker-detection",
-      "name": "Active Speaker Detection",
-      "description": "Detects and tracks which person is speaking across video frames",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-04-16",
-      "last_updated": "2026-04-16",
-      "modalities": {
-        "input": [
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 4096
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "Active Speaker Detection",
-      "type": "chat"
-    },
-    {
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
       "name": "Nemotron 3 Ultra 550B A55B",
       "description": "Largest Nemotron 3 model for maximum open-weight reasoning and agent accuracy",
@@ -636,80 +529,6 @@
       }
     },
     {
-      "id": "nvidia/sparsedrive",
-      "name": "sparsedrive",
-      "description": "End-to-end autonomous driving stack for perception, prediction, and planning",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2025-03-18",
-      "last_updated": "2025-07-20",
-      "modalities": {
-        "input": [
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 128000,
-        "output": 8192
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "sparsedrive",
-      "type": "chat"
-    },
-    {
-      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-      "name": "Nemotron 3.5 Lightning 30B A3B",
-      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
-      "family": "nemotron-lightning",
-      "attachment": false,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2025-09",
-      "release_date": "2026-08-11",
-      "last_updated": "2026-08-11",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "nvidia/nemotron-3.5-lightning",
-      "display_name": "Nemotron 3.5 Lightning 30B A3B",
-      "type": "chat"
-    },
-    {
       "id": "nvidia/magpie-tts-zeroshot",
       "type": "speech",
       "name": "magpie-tts-zeroshot",
@@ -743,6 +562,38 @@
       "display_name": "magpie-tts-zeroshot"
     },
     {
+      "id": "nvidia/active-speaker-detection",
+      "name": "Active Speaker Detection",
+      "description": "Detects and tracks which person is speaking across video frames",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-04-16",
+      "last_updated": "2026-04-16",
+      "modalities": {
+        "input": [
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 8192,
+        "output": 4096
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "display_name": "Active Speaker Detection",
+      "type": "chat"
+    },
+    {
       "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
       "name": "llama-3.1-nemotron-safety-guard-8b-v3",
       "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
@@ -774,6 +625,40 @@
       },
       "canonical_model_id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
       "display_name": "llama-3.1-nemotron-safety-guard-8b-v3",
+      "type": "chat"
+    },
+    {
+      "id": "nvidia/ising-calibration-1.5-31b",
+      "name": "Ising Calibration 1.5 31B",
+      "description": "Vision-language model built on Gemma 4 31B that analyzes quantum computing calibration plots",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/ising-calibration-1.5-31b",
+      "display_name": "Ising Calibration 1.5 31B",
       "type": "chat"
     },
     {
@@ -832,6 +717,48 @@
       }
     },
     {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "name": "Nemotron 3.5 Lightning 30B A3B",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "family": "nemotron-lightning",
+      "attachment": false,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-09",
+      "release_date": "2026-08-11",
+      "last_updated": "2026-08-11",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/nemotron-3.5-lightning",
+      "display_name": "Nemotron 3.5 Lightning 30B A3B",
+      "type": "chat"
+    },
+    {
       "id": "nvidia/streampetr",
       "name": "streampetr",
       "description": "Temporal 3D object detection model for autonomous driving",
@@ -864,21 +791,20 @@
       "type": "chat"
     },
     {
-      "id": "nvidia/ising-calibration-1.5-31b",
-      "name": "Ising Calibration 1.5 31B",
-      "description": "Vision-language model built on Gemma 4 31B that analyzes quantum computing calibration plots",
+      "id": "nvidia/synthetic-video-detector",
+      "name": "synthetic-video-detector",
+      "description": "Detects AI-generated (synthetic) video",
       "attachment": true,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-07-20",
-      "last_updated": "2026-07-20",
+      "temperature": false,
+      "release_date": "2026-04-16",
+      "last_updated": "2026-04-16",
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "video"
         ],
         "output": [
           "text"
@@ -886,15 +812,14 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 262144,
-        "output": 32768
+        "context": 8192,
+        "output": 4096
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/ising-calibration-1.5-31b",
-      "display_name": "Ising Calibration 1.5 31B",
+      "display_name": "synthetic-video-detector",
       "type": "chat"
     },
     {
@@ -927,6 +852,38 @@
         "output": 0
       },
       "display_name": "bevformer",
+      "type": "chat"
+    },
+    {
+      "id": "nvidia/sparsedrive",
+      "name": "sparsedrive",
+      "description": "End-to-end autonomous driving stack for perception, prediction, and planning",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2025-03-18",
+      "last_updated": "2025-07-20",
+      "modalities": {
+        "input": [
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 128000,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "display_name": "sparsedrive",
       "type": "chat"
     },
     {
@@ -986,35 +943,55 @@
       }
     },
     {
-      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "name": "Nemotron 3 Nano Omni",
-      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
-      "family": "nemotron-nano",
+      "id": "google/google-paligemma",
+      "name": "paligemma",
+      "description": "Vision-language model for answering questions about images and text",
       "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens",
-          "min": -1,
-          "max": 32768
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "release_date": "2026-04-28",
-      "last_updated": "2026-04-28",
+      "release_date": "2024-05-14",
+      "last_updated": "2024-08-26",
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 128000,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "display_name": "paligemma",
+      "type": "chat"
+    },
+    {
+      "id": "openai/whisper-large-v3",
+      "type": "transcription",
+      "name": "Whisper Large v3",
+      "description": "Open Whisper checkpoint for robust multilingual transcription and captioning",
+      "family": "whisper",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "knowledge": "2023-09",
+      "release_date": "2023-11-06",
+      "last_updated": "2023-11-06",
+      "modalities": {
+        "input": [
           "audio"
         ],
         "output": [
@@ -1023,19 +1000,79 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 256000,
-        "output": 65536
+        "context": 448,
+        "output": 448
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "display_name": "Nemotron 3 Nano Omni",
+      "canonical_model_id": "openai/whisper-large-v3",
+      "display_name": "Whisper Large v3"
+    },
+    {
+      "id": "stepfun-ai/step-5-preview",
+      "name": "Step 5 Preview",
+      "description": "StepFun's next-generation flagship base model for coding and professional knowledge work, with native text, image, and video input and a 1M-token context window",
+      "family": "step",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": false,
+      "temperature": true,
+      "release_date": "2026-09-16",
+      "last_updated": "2026-09-20",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "stepfun/step-5-preview",
+      "display_name": "Step 5 Preview",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -1101,11 +1138,88 @@
       }
     },
     {
-      "id": "qwen/qwen-image",
+      "id": "black-forest-labs/flux_2-klein-4b",
       "type": "image",
-      "name": "Qwen Image",
-      "description": "Text-to-image foundation model with multilingual text rendering",
-      "family": "qwen-image",
+      "name": "FLUX.2 Klein 4B",
+      "description": "Fast 4B open-weight image generation and editing model",
+      "family": "flux-klein",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "knowledge": "2025-06",
+      "release_date": "2026-01-15",
+      "last_updated": "2026-01-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "black-forest-labs/flux-2-klein-4b",
+      "display_name": "FLUX.2 Klein 4B"
+    },
+    {
+      "id": "black-forest-labs/flux_1-kontext-dev",
+      "type": "image",
+      "name": "FLUX.1-Kontext-dev",
+      "description": "Open-weight FLUX.1 Kontext model for instruction-based image editing",
+      "family": "flux-kontext-dev",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2025-05-29",
+      "last_updated": "2025-05-29",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-kontext-dev"
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "black-forest-labs/flux-1-kontext-dev",
+      "display_name": "FLUX.1-Kontext-dev"
+    },
+    {
+      "id": "black-forest-labs/flux_1-schnell",
+      "type": "image",
+      "name": "FLUX.1-schnell",
+      "description": "Fast few-step FLUX.1 text-to-image model under Apache 2.0",
+      "family": "flux-schnell",
       "attachment": false,
       "reasoning": {
         "supported": false
@@ -1113,8 +1227,9 @@
       "tool_call": false,
       "structured_output": false,
       "temperature": false,
-      "release_date": "2025-08-07",
-      "last_updated": "2025-08-07",
+      "knowledge": "2024-07",
+      "release_date": "2024-08-01",
+      "last_updated": "2024-08-01",
       "modalities": {
         "input": [
           "text"
@@ -1123,173 +1238,58 @@
           "image"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
         "context": 8192,
         "output": 8192
+      },
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell"
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "display_name": "Qwen Image"
+      "canonical_model_id": "black-forest-labs/flux-1-schnell",
+      "display_name": "FLUX.1-schnell"
     },
     {
-      "id": "qwen/qwen-image-edit",
+      "id": "black-forest-labs/flux.1-dev",
       "type": "image",
-      "name": "Qwen Image Edit",
-      "description": "Image editing model with multilingual text editing and subject consistency",
-      "family": "qwen-image",
-      "attachment": true,
+      "name": "FLUX.1-dev",
+      "description": "Open-weight FLUX.1 text-to-image model for high-quality guidance-distilled generation",
+      "family": "flux-dev",
+      "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
-      "structured_output": false,
       "temperature": false,
-      "release_date": "2025-08-19",
-      "last_updated": "2025-08-19",
+      "knowledge": "2024-08",
+      "release_date": "2024-08-01",
+      "last_updated": "2024-08-01",
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "image"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
         "context": 8192,
         "output": 8192
       },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "Qwen Image Edit"
-    },
-    {
-      "id": "moonshotai/kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
-      "family": "kimi-pro",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 65536
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-      "display_name": "Kimi K3.1 Pro",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "mistralai/mistral-large-4-1t-a52b",
-      "name": "Mistral Large 4",
-      "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
-      "family": "mistral-large",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-10-05",
-      "last_updated": "2026-10-05",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "mistral/mistral-large-4",
-      "display_name": "Mistral Large 4",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "canonical_model_id": "black-forest-labs/flux-1-dev",
+      "display_name": "FLUX.1-dev"
     }
   ]
 }
