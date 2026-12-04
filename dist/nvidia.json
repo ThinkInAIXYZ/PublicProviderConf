@@ -6,23 +6,38 @@
   "display_name": "Nvidia",
   "models": [
     {
-      "id": "openai/whisper-large-v3",
-      "type": "transcription",
-      "name": "Whisper Large v3",
-      "description": "Open Whisper checkpoint for robust multilingual transcription and captioning",
-      "family": "whisper",
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
       "attachment": true,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
-      "tool_call": false,
-      "temperature": true,
-      "knowledge": "2023-09",
-      "release_date": "2023-11-06",
-      "last_updated": "2023-11-06",
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
       "modalities": {
         "input": [
-          "audio"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -30,15 +45,27 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 448,
-        "output": 448
+        "context": 1048576,
+        "output": 65536
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "openai/whisper-large-v3",
-      "display_name": "Whisper Large v3"
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
+        }
+      }
     },
     {
       "id": "stepfun-ai/step-5-preview",
@@ -167,6 +194,104 @@
       }
     },
     {
+      "id": "google/google-paligemma",
+      "name": "paligemma",
+      "description": "Vision-language model for answering questions about images and text",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2024-05-14",
+      "last_updated": "2024-08-26",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 128000,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "display_name": "paligemma",
+      "type": "chat"
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
+      "name": "Inkling 2 Small",
+      "description": "Multimodal MoE reasoning model (594B total, 17B active) for agentic coding, vision, and knowledge work",
+      "family": "inkling-small",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-11-05",
+      "last_updated": "2026-11-12",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "thinkingmachines/inkling-2-small",
+      "display_name": "Inkling 2 Small",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
       "id": "qwen/qwen-image",
       "type": "image",
       "name": "Qwen Image",
@@ -234,303 +359,6 @@
         "output": 0
       },
       "display_name": "Qwen Image Edit"
-    },
-    {
-      "id": "z-ai/glm-5.3-flash",
-      "name": "GLM-5.3-Flash",
-      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
-      "family": "glm-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "zhipuai/glm-5.3-flash",
-      "display_name": "GLM-5.3-Flash",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "minimaxai/minimax-m3.1-flash",
-      "name": "MiniMax-M3.1-Flash",
-      "description": "Frontier multimodal coding model with 1M context window and tunable thinking depth",
-      "family": "minimax-m-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-10-19",
-      "last_updated": "2026-10-19",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "minimax/MiniMax-M3.1-Flash",
-      "display_name": "MiniMax-M3.1-Flash",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "moonshotai/kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
-      "family": "kimi-pro",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-      "display_name": "Kimi K3.1 Pro",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "google/google-paligemma",
-      "name": "paligemma",
-      "description": "Vision-language model for answering questions about images and text",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2024-05-14",
-      "last_updated": "2024-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 128000,
-        "output": 8192
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "paligemma",
-      "type": "chat"
-    },
-    {
-      "id": "black-forest-labs/flux.1-dev",
-      "type": "image",
-      "name": "FLUX.1-dev",
-      "description": "Open-weight FLUX.1 text-to-image model for high-quality guidance-distilled generation",
-      "family": "flux-dev",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "knowledge": "2024-08",
-      "release_date": "2024-08-01",
-      "last_updated": "2024-08-01",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-1-dev",
-      "display_name": "FLUX.1-dev"
-    },
-    {
-      "id": "black-forest-labs/flux_2-klein-4b",
-      "type": "image",
-      "name": "FLUX.2 Klein 4B",
-      "description": "Fast 4B open-weight image generation and editing model",
-      "family": "flux-klein",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "knowledge": "2025-06",
-      "release_date": "2026-01-15",
-      "last_updated": "2026-01-15",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "black-forest-labs/flux-2-klein-4b",
-      "display_name": "FLUX.2 Klein 4B"
     },
     {
       "id": "black-forest-labs/flux_1-kontext-dev",
@@ -610,189 +438,99 @@
       "display_name": "FLUX.1-schnell"
     },
     {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "name": "Nemotron 3.5 Bolt E4B",
-      "description": "Compact NVIDIA text model post-trained from Gemma 4 E4B for reasoning, tool calling and agentic chat",
-      "family": "nemotron-bolt",
-      "attachment": false,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 65536,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "nvidia/nemotron-3.5-bolt-e4b",
-      "display_name": "Nemotron 3.5 Bolt E4B",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "nvidia/riva-translate-4b-instruct-v2",
-      "name": "Riva Translate 4B Instruct v2",
-      "description": "Translation model for English and 36 other languages with few-shot example prompts",
+      "id": "black-forest-labs/flux.1-dev",
+      "type": "image",
+      "name": "FLUX.1-dev",
+      "description": "Open-weight FLUX.1 text-to-image model for high-quality guidance-distilled generation",
+      "family": "flux-dev",
       "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-07-27",
-      "last_updated": "2026-07-27",
+      "temperature": false,
+      "knowledge": "2024-08",
+      "release_date": "2024-08-01",
+      "last_updated": "2024-08-01",
       "modalities": {
         "input": [
           "text"
         ],
         "output": [
-          "text"
+          "image"
         ]
       },
       "open_weights": true,
       "limit": {
         "context": 8192,
-        "output": 4096
+        "output": 8192
+      },
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/riva-translate-4b-instruct-v2",
-      "display_name": "Riva Translate 4B Instruct v2",
-      "type": "chat"
+      "canonical_model_id": "black-forest-labs/flux-1-dev",
+      "display_name": "FLUX.1-dev"
     },
     {
-      "id": "nvidia/ising-calibration-1.5-31b",
-      "name": "Ising Calibration 1.5 31B",
-      "description": "Vision-language model built on Gemma 4 31B that analyzes quantum computing calibration plots",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-07-20",
-      "last_updated": "2026-07-20",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "canonical_model_id": "nvidia/ising-calibration-1.5-31b",
-      "display_name": "Ising Calibration 1.5 31B",
-      "type": "chat"
-    },
-    {
-      "id": "nvidia/synthetic-video-detector",
-      "name": "synthetic-video-detector",
-      "description": "Detects AI-generated (synthetic) video",
+      "id": "black-forest-labs/flux_2-klein-4b",
+      "type": "image",
+      "name": "FLUX.2 Klein 4B",
+      "description": "Fast 4B open-weight image generation and editing model",
+      "family": "flux-klein",
       "attachment": true,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
       "temperature": false,
-      "release_date": "2026-04-16",
-      "last_updated": "2026-04-16",
+      "knowledge": "2025-06",
+      "release_date": "2026-01-15",
+      "last_updated": "2026-01-15",
       "modalities": {
         "input": [
-          "video"
+          "text",
+          "image"
         ],
         "output": [
-          "text"
+          "image"
         ]
       },
       "open_weights": true,
       "limit": {
         "context": 8192,
-        "output": 4096
+        "output": 8192
+      },
+      "provider": {
+        "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "display_name": "synthetic-video-detector",
-      "type": "chat"
+      "canonical_model_id": "black-forest-labs/flux-2-klein-4b",
+      "display_name": "FLUX.2 Klein 4B"
     },
     {
-      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "name": "Nemotron 3 Nano Omni",
-      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
-      "family": "nemotron-nano",
+      "id": "openai/whisper-large-v3",
+      "type": "transcription",
+      "name": "Whisper Large v3",
+      "description": "Open Whisper checkpoint for robust multilingual transcription and captioning",
+      "family": "whisper",
       "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens",
-          "min": -1,
-          "max": 32768
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "release_date": "2026-04-28",
-      "last_updated": "2026-04-28",
+      "knowledge": "2023-09",
+      "release_date": "2023-11-06",
+      "last_updated": "2023-11-06",
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video",
           "audio"
         ],
         "output": [
@@ -801,19 +539,114 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 256000,
-        "output": 65536
+        "context": 448,
+        "output": 448
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "display_name": "Nemotron 3 Nano Omni",
+      "canonical_model_id": "openai/whisper-large-v3",
+      "display_name": "Whisper Large v3"
+    },
+    {
+      "id": "poolside/laguna-xs-2.1",
+      "name": "Laguna XS 2.1",
+      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
+      "family": "laguna-xs",
+      "attachment": false,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [],
+      "tool_call": true,
+      "structured_output": false,
+      "temperature": true,
+      "release_date": "2026-07-02",
+      "last_updated": "2026-07-02",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 16384
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "poolside/laguna-xs-2.1",
+      "display_name": "Laguna XS 2.1",
+      "type": "chat"
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "name": "MiniMax-M3.1-Flash",
+      "description": "Frontier multimodal coding model with 1M context window and tunable thinking depth",
+      "family": "minimax-m-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-10-19",
+      "last_updated": "2026-10-19",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "minimax/MiniMax-M3.1-Flash",
+      "display_name": "MiniMax-M3.1-Flash",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
-          "supported": true
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -875,6 +708,125 @@
       }
     },
     {
+      "id": "nvidia/studiovoice",
+      "name": "studiovoice",
+      "description": "Enhances noisy or reverberant speech recordings to studio-quality speech",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2024-10-03",
+      "last_updated": "2025-06-13",
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "display_name": "studiovoice",
+      "type": "chat"
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "name": "Nemotron 3 Nano Omni",
+      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
+      "family": "nemotron-nano",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens",
+          "min": -1,
+          "max": 32768
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-04-28",
+      "last_updated": "2026-04-28",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 256000,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "display_name": "Nemotron 3 Nano Omni",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
+    },
+    {
+      "id": "nvidia/riva-translate-4b-instruct-v2",
+      "name": "Riva Translate 4B Instruct v2",
+      "description": "Translation model for English and 36 other languages with few-shot example prompts",
+      "attachment": false,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2026-07-27",
+      "last_updated": "2026-07-27",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 8192,
+        "output": 4096
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/riva-translate-4b-instruct-v2",
+      "display_name": "Riva Translate 4B Instruct v2",
+      "type": "chat"
+    },
+    {
       "id": "nvidia/sparsedrive",
       "name": "sparsedrive",
       "description": "End-to-end autonomous driving stack for perception, prediction, and planning",
@@ -907,18 +859,28 @@
       "type": "chat"
     },
     {
-      "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-      "name": "llama-3.1-nemotron-safety-guard-8b-v3",
-      "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
-      "family": "nemotron-safety",
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "name": "Nemotron 3.5 Bolt E4B",
+      "description": "Compact NVIDIA text model post-trained from Gemma 4 E4B for reasoning, tool calling and agentic chat",
+      "family": "nemotron-bolt",
       "attachment": false,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2025-10-28",
-      "last_updated": "2025-10-28",
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
       "modalities": {
         "input": [
           "text"
@@ -929,16 +891,27 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 128000,
-        "output": 4096
+        "context": 65536,
+        "output": 65536
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
-      "display_name": "llama-3.1-nemotron-safety-guard-8b-v3",
-      "type": "chat"
+      "canonical_model_id": "nvidia/nemotron-3.5-bolt-e4b",
+      "display_name": "Nemotron 3.5 Bolt E4B",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -997,38 +970,6 @@
       }
     },
     {
-      "id": "nvidia/active-speaker-detection",
-      "name": "Active Speaker Detection",
-      "description": "Detects and tracks which person is speaking across video frames",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-04-16",
-      "last_updated": "2026-04-16",
-      "modalities": {
-        "input": [
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 8192,
-        "output": 4096
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "Active Speaker Detection",
-      "type": "chat"
-    },
-    {
       "id": "nvidia/magpie-tts-zeroshot",
       "type": "speech",
       "name": "magpie-tts-zeroshot",
@@ -1060,6 +1001,74 @@
         "output": 0
       },
       "display_name": "magpie-tts-zeroshot"
+    },
+    {
+      "id": "nvidia/ising-calibration-1.5-31b",
+      "name": "Ising Calibration 1.5 31B",
+      "description": "Vision-language model built on Gemma 4 31B that analyzes quantum computing calibration plots",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/ising-calibration-1.5-31b",
+      "display_name": "Ising Calibration 1.5 31B",
+      "type": "chat"
+    },
+    {
+      "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "name": "llama-3.1-nemotron-safety-guard-8b-v3",
+      "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
+      "family": "nemotron-safety",
+      "attachment": false,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2025-10-28",
+      "last_updated": "2025-10-28",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 128000,
+        "output": 4096
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      },
+      "canonical_model_id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "display_name": "llama-3.1-nemotron-safety-guard-8b-v3",
+      "type": "chat"
     },
     {
       "id": "nvidia/streampetr",
@@ -1094,31 +1103,20 @@
       "type": "chat"
     },
     {
-      "id": "nvidia/nemotron-3.5-content-safety",
-      "name": "Nemotron 3.5 Content Safety",
-      "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
-      "family": "nemotron-safety",
+      "id": "nvidia/synthetic-video-detector",
+      "name": "synthetic-video-detector",
+      "description": "Detects AI-generated (synthetic) video",
       "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
       "tool_call": false,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "temperature": true,
-      "release_date": "2026-06-02",
-      "last_updated": "2026-06-02",
+      "temperature": false,
+      "release_date": "2026-04-16",
+      "last_updated": "2026-04-16",
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "video"
         ],
         "output": [
           "text"
@@ -1126,27 +1124,15 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 128000,
-        "output": 8192
+        "context": 8192,
+        "output": 4096
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "nvidia/nemotron-3.5-content-safety",
-      "display_name": "Nemotron 3.5 Content Safety",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "display_name": "synthetic-video-detector",
+      "type": "chat"
     },
     {
       "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -1223,42 +1209,42 @@
       "type": "chat"
     },
     {
-      "id": "nvidia/studiovoice",
-      "name": "studiovoice",
-      "description": "Enhances noisy or reverberant speech recordings to studio-quality speech",
+      "id": "nvidia/active-speaker-detection",
+      "name": "Active Speaker Detection",
+      "description": "Detects and tracks which person is speaking across video frames",
       "attachment": true,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
       "temperature": false,
-      "release_date": "2024-10-03",
-      "last_updated": "2025-06-13",
+      "release_date": "2026-04-16",
+      "last_updated": "2026-04-16",
       "modalities": {
         "input": [
-          "audio"
+          "video"
         ],
         "output": [
-          "audio"
+          "text"
         ]
       },
       "open_weights": true,
       "limit": {
         "context": 8192,
-        "output": 8192
+        "output": 4096
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "display_name": "studiovoice",
+      "display_name": "Active Speaker Detection",
       "type": "chat"
     },
     {
-      "id": "thinkingmachines/inkling-2-small",
-      "name": "Inkling 2 Small",
-      "description": "Multimodal MoE reasoning model (594B total, 17B active) for agentic coding, vision, and knowledge work",
-      "family": "inkling-small",
+      "id": "nvidia/nemotron-3.5-content-safety",
+      "name": "Nemotron 3.5 Content Safety",
+      "description": "Safety model for policy screening, moderation, and risk-aware routing workflows",
+      "family": "nemotron-safety",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -1266,26 +1252,16 @@
       },
       "reasoning_options": [
         {
-          "type": "effort",
-          "values": [
-            "none",
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
+          "type": "toggle"
         }
       ],
-      "tool_call": true,
+      "tool_call": false,
       "interleaved": {
         "field": "reasoning_content"
       },
-      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-11-05",
-      "last_updated": "2026-11-12",
+      "release_date": "2026-06-02",
+      "last_updated": "2026-06-02",
       "modalities": {
         "input": [
           "text",
@@ -1297,15 +1273,15 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 128000,
+        "output": 8192
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "thinkingmachines/inkling-2-small",
-      "display_name": "Inkling 2 Small",
+      "canonical_model_id": "nvidia/nemotron-3.5-content-safety",
+      "display_name": "Nemotron 3.5 Content Safety",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -1320,24 +1296,37 @@
       }
     },
     {
-      "id": "poolside/laguna-xs-2.1",
-      "name": "Laguna XS 2.1",
-      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
-      "family": "laguna-xs",
-      "attachment": false,
+      "id": "z-ai/glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
+      "family": "glm-flash",
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": true
       },
-      "reasoning_options": [],
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
       "tool_call": true,
-      "structured_output": false,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-07-02",
-      "last_updated": "2026-07-02",
+      "release_date": "2026-08-26",
+      "last_updated": "2026-08-26",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -1345,16 +1334,27 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 262144,
-        "output": 16384
+        "context": 1000000,
+        "output": 131072
       },
       "cost": {
         "input": 0,
         "output": 0
       },
-      "canonical_model_id": "poolside/laguna-xs-2.1",
-      "display_name": "Laguna XS 2.1",
-      "type": "chat"
+      "canonical_model_id": "zhipuai/glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
+        }
+      }
     }
   ]
 }
