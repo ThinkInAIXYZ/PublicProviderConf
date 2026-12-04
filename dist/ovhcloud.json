@@ -6,17 +6,32 @@
   "display_name": "OVHcloud AI Endpoints",
   "models": [
     {
-      "id": "qwen3guard-gen-0.6b",
-      "name": "Qwen3Guard-Gen-0.6B",
-      "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
+      "id": "qwen3.6-35b-a3b",
+      "name": "qwen3.6-35b-a3b",
+      "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
+      "family": "qwen",
       "attachment": false,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
-      "tool_call": false,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-01-22",
-      "last_updated": "2026-01-22",
+      "release_date": "2026-04-17",
+      "last_updated": "2026-04-17",
       "modalities": {
         "input": [
           "text"
@@ -27,15 +42,27 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 32768,
-        "output": 16384
+        "context": 262144,
+        "output": 65536
       },
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.2,
+        "output": 1.33
       },
-      "display_name": "Qwen3Guard-Gen-0.6B",
-      "type": "chat"
+      "canonical_model_id": "alibaba/qwen3.6-35b-a3b",
+      "display_name": "qwen3.6-35b-a3b",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
     },
     {
       "id": "gemma-4-26b-a4b",
@@ -83,148 +110,31 @@
       "type": "chat"
     },
     {
-      "id": "laguna-xs-2.1",
-      "name": "laguna-xs-2.1",
-      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
-      "family": "laguna-xs",
-      "attachment": false,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-07-02",
-      "last_updated": "2026-07-02",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 131072,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0.06,
-        "output": 0.12
-      },
-      "canonical_model_id": "poolside/laguna-xs-2.1",
-      "display_name": "laguna-xs-2.1",
-      "type": "chat"
-    },
-    {
-      "id": "gpt-oss-120b",
-      "name": "gpt-oss-120b",
-      "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
-      "family": "gpt-oss",
-      "attachment": false,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2024-06",
-      "release_date": "2025-08-05",
-      "last_updated": "2025-08-05",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 131072,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.09,
-        "output": 0.47
-      },
-      "canonical_model_id": "openai/gpt-oss-120b",
-      "display_name": "gpt-oss-120b",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true
-        }
-      }
-    },
-    {
-      "id": "qwen3guard-gen-8b",
-      "name": "Qwen3Guard-Gen-8B",
-      "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-01-22",
-      "last_updated": "2026-01-22",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 32768,
-        "output": 16384
-      },
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "display_name": "Qwen3Guard-Gen-8B",
-      "type": "chat"
-    },
-    {
-      "id": "qwen3-vl-30b-a3b",
-      "name": "qwen3-vl-30b-a3b",
-      "description": "Multimodal model for analyzing text, images, documents, and rich media",
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5-9B",
+      "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
+      "family": "qwen",
       "attachment": true,
       "reasoning": {
-        "supported": true
+        "supported": true,
+        "default": true
       },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-11-17",
-      "last_updated": "2026-11-17",
+      "release_date": "2026-02-23",
+      "last_updated": "2026-02-23",
       "modalities": {
         "input": [
           "text",
@@ -234,16 +144,17 @@
           "text"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
-        "context": 32768,
-        "output": 16384
+        "context": 262144,
+        "output": 65536
       },
       "cost": {
-        "input": 0.15,
-        "output": 0.58
+        "input": 0.12,
+        "output": 0.18
       },
-      "display_name": "qwen3-vl-30b-a3b",
+      "canonical_model_id": "alibaba/qwen3.5-9b",
+      "display_name": "Qwen3.5-9B",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -312,10 +223,10 @@
       }
     },
     {
-      "id": "qwen3.6-35b-a3b",
-      "name": "qwen3.6-35b-a3b",
-      "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
-      "family": "qwen",
+      "id": "laguna-xs-2.1",
+      "name": "laguna-xs-2.1",
+      "description": "Agentic coding model from Poolside in the XS size class for local deployment",
+      "family": "laguna-xs",
       "attachment": false,
       "reasoning": {
         "supported": true,
@@ -325,8 +236,6 @@
         {
           "type": "effort",
           "values": [
-            "none",
-            "minimal",
             "low",
             "medium",
             "high"
@@ -336,8 +245,55 @@
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-04-17",
-      "last_updated": "2026-04-17",
+      "release_date": "2026-07-02",
+      "last_updated": "2026-07-02",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.06,
+        "output": 0.12
+      },
+      "canonical_model_id": "poolside/laguna-xs-2.1",
+      "display_name": "laguna-xs-2.1",
+      "type": "chat"
+    },
+    {
+      "id": "nemotron3-nano-30b",
+      "name": "nemotron3-nano-30b",
+      "description": "Small Nemotron 3 MoE for efficient coding, math, and long-context agents",
+      "family": "nemotron-nano",
+      "attachment": false,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-06-25",
+      "release_date": "2025-12-15",
+      "last_updated": "2025-12-15",
       "modalities": {
         "input": [
           "text"
@@ -352,23 +308,59 @@
         "output": 65536
       },
       "cost": {
-        "input": 0.2,
-        "output": 1.33
+        "input": 0.06,
+        "output": 0.23
       },
-      "canonical_model_id": "alibaba/qwen3.6-35b-a3b",
-      "display_name": "qwen3.6-35b-a3b",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
+      "canonical_model_id": "nvidia/nemotron-3-nano-30b-a3b",
+      "display_name": "nemotron3-nano-30b",
+      "type": "chat"
+    },
+    {
+      "id": "nemotron3-omni-30b",
+      "name": "nemotron3-omni-30b",
+      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
+      "family": "nemotron-nano",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high"
           ]
         }
-      }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-04-28",
+      "last_updated": "2026-04-28",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 131072,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.19,
+        "output": 0.57
+      },
+      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "display_name": "nemotron3-omni-30b",
+      "type": "chat"
     },
     {
       "id": "qwen3.6-27b",
@@ -431,11 +423,11 @@
       }
     },
     {
-      "id": "qwen3.5-397b-a17b",
-      "name": "Qwen3.5-397B-A17B",
-      "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
-      "family": "qwen",
-      "attachment": true,
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+      "family": "gpt-oss",
+      "attachment": false,
       "reasoning": {
         "supported": true,
         "default": true
@@ -444,7 +436,6 @@
         {
           "type": "effort",
           "values": [
-            "none",
             "low",
             "medium",
             "high"
@@ -454,56 +445,9 @@
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-02-15",
-      "last_updated": "2026-02-15",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0.71,
-        "output": 4.25
-      },
-      "canonical_model_id": "alibaba/qwen3.5-397b-a17b",
-      "display_name": "Qwen3.5-397B-A17B",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "meta-llama-3_3-70b-instruct",
-      "name": "Meta-Llama-3_3-70B-Instruct",
-      "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
-      "family": "llama",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2023-12",
-      "release_date": "2024-12-06",
-      "last_updated": "2024-12-06",
+      "knowledge": "2024-06",
+      "release_date": "2025-08-05",
+      "last_updated": "2025-08-05",
       "modalities": {
         "input": [
           "text"
@@ -518,12 +462,62 @@
         "output": 131072
       },
       "cost": {
-        "input": 0.74,
-        "output": 0.74
+        "input": 0.09,
+        "output": 0.47
       },
-      "canonical_model_id": "meta/llama-3.3-70b-instruct",
-      "display_name": "Meta-Llama-3_3-70B-Instruct",
-      "type": "chat"
+      "canonical_model_id": "openai/gpt-oss-120b",
+      "display_name": "gpt-oss-120b",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
+    },
+    {
+      "id": "qwen3-vl-30b-a3b",
+      "name": "qwen3-vl-30b-a3b",
+      "description": "Multimodal model for analyzing text, images, documents, and rich media",
+      "attachment": true,
+      "reasoning": {
+        "supported": true
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-11-17",
+      "last_updated": "2026-11-17",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 32768,
+        "output": 16384
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.58
+      },
+      "display_name": "qwen3-vl-30b-a3b",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
     },
     {
       "id": "olala-v1.0-translate",
@@ -594,34 +588,20 @@
       "type": "chat"
     },
     {
-      "id": "nemotron3-omni-30b",
-      "name": "nemotron3-omni-30b",
-      "description": "Open Nemotron omni model combining reasoning with text, vision, and audio",
-      "family": "nemotron-nano",
-      "attachment": true,
+      "id": "qwen3guard-gen-0.6b",
+      "name": "Qwen3Guard-Gen-0.6B",
+      "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
+      "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "release_date": "2026-04-28",
-      "last_updated": "2026-04-28",
+      "release_date": "2026-01-22",
+      "last_updated": "2026-01-22",
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "text"
@@ -629,20 +609,19 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 131072,
-        "output": 65536
+        "context": 32768,
+        "output": 16384
       },
       "cost": {
-        "input": 0.19,
-        "output": 0.57
+        "input": 0,
+        "output": 0
       },
-      "canonical_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-      "display_name": "nemotron3-omni-30b",
+      "display_name": "Qwen3Guard-Gen-0.6B",
       "type": "chat"
     },
     {
-      "id": "qwen3.5-9b",
-      "name": "Qwen3.5-9B",
+      "id": "qwen3.5-397b-a17b",
+      "name": "Qwen3.5-397B-A17B",
       "description": "Multimodal reasoning model for visual analysis, planning, and tool use",
       "family": "qwen",
       "attachment": true,
@@ -664,8 +643,8 @@
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-02-23",
-      "last_updated": "2026-02-23",
+      "release_date": "2026-02-15",
+      "last_updated": "2026-02-15",
       "modalities": {
         "input": [
           "text",
@@ -678,14 +657,14 @@
       "open_weights": true,
       "limit": {
         "context": 262144,
-        "output": 65536
+        "output": 262144
       },
       "cost": {
-        "input": 0.12,
-        "output": 0.18
+        "input": 0.71,
+        "output": 4.25
       },
-      "canonical_model_id": "alibaba/qwen3.5-9b",
-      "display_name": "Qwen3.5-9B",
+      "canonical_model_id": "alibaba/qwen3.5-397b-a17b",
+      "display_name": "Qwen3.5-397B-A17B",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -752,6 +731,42 @@
       }
     },
     {
+      "id": "meta-llama-3_3-70b-instruct",
+      "name": "Meta-Llama-3_3-70B-Instruct",
+      "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
+      "family": "llama",
+      "attachment": false,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2023-12",
+      "release_date": "2024-12-06",
+      "last_updated": "2024-12-06",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.74,
+        "output": 0.74
+      },
+      "canonical_model_id": "meta/llama-3.3-70b-instruct",
+      "display_name": "Meta-Llama-3_3-70B-Instruct",
+      "type": "chat"
+    },
+    {
       "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek-V4.1-Flash-1017",
       "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
@@ -806,31 +821,17 @@
       }
     },
     {
-      "id": "nemotron3-nano-30b",
-      "name": "nemotron3-nano-30b",
-      "description": "Small Nemotron 3 MoE for efficient coding, math, and long-context agents",
-      "family": "nemotron-nano",
+      "id": "qwen3guard-gen-8b",
+      "name": "Qwen3Guard-Gen-8B",
+      "description": "Open-weight instruction model for adaptable chat and self-hosted production workloads",
       "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "knowledge": "2025-06-25",
-      "release_date": "2025-12-15",
-      "last_updated": "2025-12-15",
+      "release_date": "2026-01-22",
+      "last_updated": "2026-01-22",
       "modalities": {
         "input": [
           "text"
@@ -841,15 +842,14 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 262144,
-        "output": 65536
+        "context": 32768,
+        "output": 16384
       },
       "cost": {
-        "input": 0.06,
-        "output": 0.23
+        "input": 0,
+        "output": 0
       },
-      "canonical_model_id": "nvidia/nemotron-3-nano-30b-a3b",
-      "display_name": "nemotron3-nano-30b",
+      "display_name": "Qwen3Guard-Gen-8B",
       "type": "chat"
     },
     {
