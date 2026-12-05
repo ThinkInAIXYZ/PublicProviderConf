@@ -6,20 +6,24 @@
   "display_name": "AbliteratedLLM",
   "models": [
     {
-      "id": "glm-5.3",
-      "name": "GLM-5.3",
-      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
-      "family": "glm",
-      "attachment": false,
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": true
       },
       "reasoning_options": [
         {
+          "type": "toggle"
+        },
+        {
           "type": "effort",
           "values": [
             "low",
+            "medium",
             "high",
             "max"
           ]
@@ -30,12 +34,13 @@
         "field": "reasoning_content"
       },
       "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-14",
-      "last_updated": "2026-08-14",
+      "temperature": false,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -50,9 +55,9 @@
         "modes": {
           "priority": {
             "cost": {
-              "input": 1.575,
-              "output": 4.95,
-              "cache_read": 0.2925
+              "input": 2.7,
+              "output": 13.5,
+              "cache_read": 0.27
             },
             "provider": {
               "body": {
@@ -63,12 +68,12 @@
         }
       },
       "cost": {
-        "input": 1.26,
-        "output": 3.96,
-        "cache_read": 0.234
+        "input": 1.8,
+        "output": 9,
+        "cache_read": 0.18
       },
-      "canonical_model_id": "zhipuai/glm-5.3",
-      "display_name": "GLM-5.3",
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -227,10 +232,10 @@
       }
     },
     {
-      "id": "muse-spark-open",
-      "name": "Muse Spark Open",
-      "description": "Muse Spark Open is an 816B total / 42B active open-weight multimodal reasoning model from Meta for coding and long-horizon agentic work, with 1M-token context.",
-      "family": "muse-spark",
+      "id": "qwen3.8-2.4t-a95b",
+      "name": "Qwen3.8 2.4T A95B",
+      "description": "Open-weight sparse MoE (2.4T total, 95B active), the open-weight twin of Qwen3.8 Max for coding, research, complex reasoning, and agentic workflows",
+      "family": "qwen",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -240,9 +245,9 @@
         {
           "type": "effort",
           "values": [
+            "none",
             "low",
             "medium",
-            "high",
             "xhigh"
           ]
         }
@@ -253,9 +258,8 @@
       },
       "structured_output": true,
       "temperature": true,
-      "knowledge": "2026-01-04",
-      "release_date": "2026-10-15",
-      "last_updated": "2026-10-15",
+      "release_date": "2026-08-12",
+      "last_updated": "2026-08-12",
       "modalities": {
         "input": [
           "text",
@@ -267,114 +271,16 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "experimental": {
-        "modes": {
-          "priority": {
-            "cost": {
-              "input": 1.6875,
-              "output": 5.7375,
-              "cache_read": 0.2025
-            },
-            "provider": {
-              "body": {
-                "service_tier": "priority"
-              }
-            }
-          }
-        }
-      },
-      "cost": {
-        "input": 1.125,
-        "output": 3.825,
-        "cache_read": 0.135
-      },
-      "canonical_model_id": "meta/muse-spark-open",
-      "display_name": "Muse Spark Open",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
-      "family": "kimi-pro",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "experimental": {
-        "modes": {
-          "priority": {
-            "cost": {
-              "input": 2.7,
-              "output": 13.5,
-              "cache_read": 0.27
-            },
-            "provider": {
-              "body": {
-                "service_tier": "priority"
-              }
-            }
-          }
-        }
+        "context": 262144,
+        "output": 262144
       },
       "cost": {
         "input": 1.8,
-        "output": 9,
-        "cache_read": 0.18
+        "output": 5.4,
+        "cache_read": 0.225
       },
-      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
-      "display_name": "Kimi K3.1 Pro",
+      "canonical_model_id": "alibaba/qwen3.8-2.4t-a95b",
+      "display_name": "Qwen3.8 2.4T A95B",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -385,68 +291,6 @@
           "interleaved": true,
           "summaries": true,
           "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "glm-5.3-flash-abliterated",
-      "name": "GLM-5.3 Flash Abliterated",
-      "description": "Abliterated GLM-5.3-Flash (open weights: orcarouter/GLM-5.3-Flash-Uncensored-FP8) with the refusal direction removed from the weights, served in native FP8 by AbliteratedLLM",
-      "family": "glm-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.0977,
-        "output": 0.3421,
-        "cache_read": 0.0098
-      },
-      "canonical_model_id": "zhipuai/glm-5.3-flash",
-      "display_name": "GLM-5.3 Flash Abliterated",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
         }
       }
     },
@@ -577,164 +421,6 @@
       }
     },
     {
-      "id": "glm-5.3-flash",
-      "name": "GLM-5.3-Flash",
-      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
-      "family": "glm-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "experimental": {
-        "modes": {
-          "priority": {
-            "cost": {
-              "input": 0.16875,
-              "output": 0.5625,
-              "cache_read": 0.03375
-            },
-            "provider": {
-              "body": {
-                "service_tier": "priority"
-              }
-            }
-          }
-        }
-      },
-      "cost": {
-        "input": 0.135,
-        "output": 0.45,
-        "cache_read": 0.027
-      },
-      "canonical_model_id": "zhipuai/glm-5.3-flash",
-      "display_name": "GLM-5.3-Flash",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "qwen3.8-max",
-      "name": "Qwen3.8 Max",
-      "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
-      "family": "qwen-max",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "medium",
-            "xhigh"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-03",
-      "last_updated": "2026-08-03",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "experimental": {
-        "modes": {
-          "priority": {
-            "cost": {
-              "input": 2.7,
-              "output": 8.1,
-              "cache_read": 0.3375
-            },
-            "provider": {
-              "body": {
-                "service_tier": "priority"
-              }
-            }
-          }
-        }
-      },
-      "cost": {
-        "input": 1.8,
-        "output": 5.4,
-        "cache_read": 0.225
-      },
-      "canonical_model_id": "alibaba/qwen3.8-max",
-      "display_name": "Qwen3.8 Max",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
       "id": "kimi-k3-fast",
       "name": "Kimi K3 Fast",
       "description": "Multimodal Kimi model with 1M context and always-on thinking for long-horizon agent work",
@@ -801,8 +487,8 @@
       }
     },
     {
-      "id": "glm-5.3-fast",
-      "name": "GLM-5.3 Fast",
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
       "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
       "family": "glm",
       "attachment": false,
@@ -841,31 +527,47 @@
         "context": 1048576,
         "output": 1048576
       },
+      "experimental": {
+        "modes": {
+          "priority": {
+            "cost": {
+              "input": 1.575,
+              "output": 4.95,
+              "cache_read": 0.2925
+            },
+            "provider": {
+              "body": {
+                "service_tier": "priority"
+              }
+            }
+          }
+        }
+      },
       "cost": {
-        "input": 1.89,
-        "output": 5.94,
-        "cache_read": 0.351
+        "input": 1.26,
+        "output": 3.96,
+        "cache_read": 0.234
       },
       "canonical_model_id": "zhipuai/glm-5.3",
-      "display_name": "GLM-5.3 Fast",
+      "display_name": "GLM-5.3",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
           "continuation": [
             "thinking_blocks"
-          ]
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
     {
-      "id": "qwen3.8-2.4t-a95b",
-      "name": "Qwen3.8 2.4T A95B",
-      "description": "Open-weight sparse MoE (2.4T total, 95B active), the open-weight twin of Qwen3.8 Max for coding, research, complex reasoning, and agentic workflows",
-      "family": "qwen",
+      "id": "deepseek-v4.1-flash-original",
+      "name": "DeepSeek V4.1 Flash (original)",
+      "description": "DeepSeek V4.1 Flash model for reasoning and agentic coding",
+      "family": "deepseek-flash",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -873,12 +575,14 @@
       },
       "reasoning_options": [
         {
+          "type": "toggle"
+        },
+        {
           "type": "effort",
           "values": [
-            "none",
             "low",
-            "medium",
-            "xhigh"
+            "high",
+            "max"
           ]
         }
       ],
@@ -888,8 +592,9 @@
       },
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-08-12",
-      "last_updated": "2026-08-12",
+      "knowledge": "2025-05",
+      "release_date": "2026-09-10",
+      "last_updated": "2026-09-10",
       "modalities": {
         "input": [
           "text",
@@ -901,26 +606,42 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 1048576,
+        "output": 1048576
+      },
+      "experimental": {
+        "modes": {
+          "priority": {
+            "cost": {
+              "input": 0.3375,
+              "output": 1.35,
+              "cache_read": 0.00675
+            },
+            "provider": {
+              "body": {
+                "service_tier": "priority"
+              }
+            }
+          }
+        }
       },
       "cost": {
-        "input": 1.8,
-        "output": 5.4,
-        "cache_read": 0.225
+        "input": 0.27,
+        "output": 1.08,
+        "cache_read": 0.0054
       },
-      "canonical_model_id": "alibaba/qwen3.8-2.4t-a95b",
-      "display_name": "Qwen3.8 2.4T A95B",
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+      "display_name": "DeepSeek V4.1 Flash (original)",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
           "interleaved": true,
           "summaries": true,
-          "visibility": "summary"
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
         }
       }
     },
@@ -1089,10 +810,10 @@
       }
     },
     {
-      "id": "deepseek-v4.1-flash-original",
-      "name": "DeepSeek V4.1 Flash (original)",
-      "description": "DeepSeek V4.1 Flash model for reasoning and agentic coding",
-      "family": "deepseek-flash",
+      "id": "qwen3.8-max",
+      "name": "Qwen3.8 Max",
+      "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
+      "family": "qwen-max",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -1100,8 +821,84 @@
       },
       "reasoning_options": [
         {
-          "type": "toggle"
-        },
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-03",
+      "last_updated": "2026-08-03",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "experimental": {
+        "modes": {
+          "priority": {
+            "cost": {
+              "input": 2.7,
+              "output": 8.1,
+              "cache_read": 0.3375
+            },
+            "provider": {
+              "body": {
+                "service_tier": "priority"
+              }
+            }
+          }
+        }
+      },
+      "cost": {
+        "input": 1.8,
+        "output": 5.4,
+        "cache_read": 0.225
+      },
+      "canonical_model_id": "alibaba/qwen3.8-max",
+      "display_name": "Qwen3.8 Max",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
+        }
+      }
+    },
+    {
+      "id": "glm-5.3-flash-abliterated",
+      "name": "GLM-5.3 Flash Abliterated",
+      "description": "Abliterated GLM-5.3-Flash (open weights: orcarouter/GLM-5.3-Flash-Uncensored-FP8) with the refusal direction removed from the weights, served in native FP8 by AbliteratedLLM",
+      "family": "glm-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
         {
           "type": "effort",
           "values": [
@@ -1117,9 +914,72 @@
       },
       "structured_output": true,
       "temperature": true,
-      "knowledge": "2025-05",
-      "release_date": "2026-09-10",
-      "last_updated": "2026-09-10",
+      "release_date": "2026-08-26",
+      "last_updated": "2026-08-26",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.0977,
+        "output": 0.3421,
+        "cache_read": 0.0098
+      },
+      "canonical_model_id": "zhipuai/glm-5.3-flash",
+      "display_name": "GLM-5.3 Flash Abliterated",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "muse-spark-open",
+      "name": "Muse Spark Open",
+      "description": "Muse Spark Open is an 816B total / 42B active open-weight multimodal reasoning model from Meta for coding and long-horizon agentic work, with 1M-token context.",
+      "family": "muse-spark",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2026-01-04",
+      "release_date": "2026-10-15",
+      "last_updated": "2026-10-15",
       "modalities": {
         "input": [
           "text",
@@ -1138,9 +998,9 @@
         "modes": {
           "priority": {
             "cost": {
-              "input": 0.3375,
-              "output": 1.35,
-              "cache_read": 0.00675
+              "input": 1.6875,
+              "output": 5.7375,
+              "cache_read": 0.2025
             },
             "provider": {
               "body": {
@@ -1151,12 +1011,12 @@
         }
       },
       "cost": {
-        "input": 0.27,
-        "output": 1.08,
-        "cache_read": 0.0054
+        "input": 1.125,
+        "output": 3.825,
+        "cache_read": 0.135
       },
-      "canonical_model_id": "deepseek/deepseek-v4.1-flash",
-      "display_name": "DeepSeek V4.1 Flash (original)",
+      "canonical_model_id": "meta/muse-spark-open",
+      "display_name": "Muse Spark Open",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -1167,6 +1027,146 @@
           "continuation": [
             "thinking_blocks"
           ]
+        }
+      }
+    },
+    {
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-14",
+      "last_updated": "2026-08-14",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 1.89,
+        "output": 5.94,
+        "cache_read": 0.351
+      },
+      "canonical_model_id": "zhipuai/glm-5.3",
+      "display_name": "GLM-5.3 Fast",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
+      "family": "glm-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-26",
+      "last_updated": "2026-08-26",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "experimental": {
+        "modes": {
+          "priority": {
+            "cost": {
+              "input": 0.16875,
+              "output": 0.5625,
+              "cache_read": 0.03375
+            },
+            "provider": {
+              "body": {
+                "service_tier": "priority"
+              }
+            }
+          }
+        }
+      },
+      "cost": {
+        "input": 0.135,
+        "output": 0.45,
+        "cache_read": 0.027
+      },
+      "canonical_model_id": "zhipuai/glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     }
