@@ -174,6 +174,7 @@ Options:
 - Groq (requires `GROQ_API_KEY`)
 - AIHubMix (live API)
 - Cheaper Inference (live API, no key needed)
+- Impact Relay (live API, no key needed)
 - BurnCloud (manual template)
 - Cysuo (manual template)
 - Ollama (snapshot templates)
