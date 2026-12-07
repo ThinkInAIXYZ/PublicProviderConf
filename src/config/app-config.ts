@@ -101,6 +101,13 @@ export function getDefaultConfig(): AppConfig {
     30
   );
 
+  providers['impact-relay'] = createProviderConfig(
+    'https://api.impact-relay.com/v1/models',
+    undefined,
+    10,
+    30
+  );
+
   providers['ollama'] = createProviderConfig(
     'manual-templates/ollama.json',
     undefined,

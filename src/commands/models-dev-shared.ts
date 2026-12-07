@@ -162,6 +162,9 @@ export function createProvider(providerId: string, config: ProviderConfig): Prov
       case 'cheaper-inference':
         return new providers.CheaperInferenceProvider(config.apiUrl);
 
+      case 'impact-relay':
+        return new providers.ImpactRelayProvider(config.apiUrl);
+
       case 'groq': {
         const groqApiKey = config.getApiKey();
         if (groqApiKey) {
