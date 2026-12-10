@@ -6,49 +6,11 @@
   "display_name": "Volcengine Ark",
   "models": [
     {
-      "id": "doubao-seed-translation-250915",
-      "name": "Seed Translation",
-      "description": "ByteDance Seed 7B multilingual translation model covering 28 languages, with 4K context",
-      "family": "seed-translation",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2025-09-15",
-      "last_updated": "2025-09-15",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 4000,
-        "input": 1000,
-        "output": 3000
-      },
-      "provider": {
-        "npm": "@ai-sdk/openai"
-      },
-      "cost": {
-        "input": 0.17989,
-        "output": 0.53966
-      },
-      "canonical_model_id": "bytedance-seed/seed-translation",
-      "display_name": "Seed Translation",
-      "type": "chat"
-    },
-    {
-      "id": "glm-5-2-260617",
-      "name": "GLM-5.2",
-      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
-      "family": "glm",
-      "attachment": false,
+      "id": "doubao-seed-2-0-lite-260428",
+      "name": "Seed 2.0 Lite",
+      "description": "Cost-efficient ByteDance Seed 2.0 model for production chat, analysis, and structured generation",
+      "family": "seed-lite",
+      "attachment": true,
       "reasoning": {
         "supported": true,
         "default": true
@@ -58,8 +20,9 @@
           "type": "effort",
           "values": [
             "none",
-            "high",
-            "max"
+            "low",
+            "medium",
+            "high"
           ]
         }
       ],
@@ -69,39 +32,130 @@
       },
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-06-13",
-      "last_updated": "2026-06-13",
+      "release_date": "2026-02-14",
+      "last_updated": "2026-02-14",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
-      "open_weights": true,
+      "open_weights": false,
       "limit": {
-        "context": 1048576,
-        "input": 1048576,
+        "context": 262144,
+        "input": 229376,
         "output": 131072
       },
       "cost": {
-        "input": 1.18747,
-        "output": 4.15615,
-        "cache_read": 0.29687
+        "input": 0.08906,
+        "output": 0.53436,
+        "cache_read": 0.01781,
+        "input_audio": 1.3359,
+        "tiers": [
+          {
+            "input": 0.13359,
+            "output": 0.80154,
+            "cache_read": 0.02672,
+            "tier": {
+              "type": "context",
+              "size": 32768
+            }
+          },
+          {
+            "input": 0.26718,
+            "output": 1.60308,
+            "cache_read": 0.05344,
+            "tier": {
+              "type": "context",
+              "size": 131072
+            }
+          }
+        ]
       },
-      "canonical_model_id": "zhipuai/glm-5.2",
-      "display_name": "GLM-5.2",
+      "canonical_model_id": "bytedance-seed/seed-2.0-lite",
+      "display_name": "Seed 2.0 Lite",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
           "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
           "continuation": [
             "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
+        }
+      }
+    },
+    {
+      "id": "doubao-seed-2-1-pro-260628",
+      "name": "Seed 2.1 Pro",
+      "description": "Flagship ByteDance Seed 2.1 model for complex multimodal reasoning, coding, and agents",
+      "family": "seed-pro",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high"
           ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-23",
+      "last_updated": "2026-06-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "input": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.8906,
+        "output": 4.45301,
+        "cache_read": 0.17812
+      },
+      "canonical_model_id": "bytedance-seed/seed-2.1-pro",
+      "display_name": "Seed 2.1 Pro",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "continuation": [
+            "thinking_blocks"
+          ],
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary"
         }
       }
     },
@@ -157,6 +211,139 @@
       },
       "canonical_model_id": "moonshotai/kimi-k3.1-pro",
       "display_name": "Kimi K3.1 Pro",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "doubao-seed-2-1-turbo-260628",
+      "name": "Seed 2.1 Turbo",
+      "description": "Faster ByteDance Seed 2.1 model for multimodal reasoning and latency-sensitive agent workflows",
+      "family": "seed-turbo",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-23",
+      "last_updated": "2026-06-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.4453,
+        "output": 2.22651,
+        "cache_read": 0.08906
+      },
+      "canonical_model_id": "bytedance-seed/seed-2.1-turbo",
+      "display_name": "Seed 2.1 Turbo",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "doubao-seed-2-1-lite-260915",
+      "name": "Seed 2.1 Lite",
+      "description": "Omnimodal ByteDance Seed 2.1 model with native text, vision, and audio understanding, 1M context, and improved coding and agent task completion",
+      "family": "seed-lite",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-09-15",
+      "last_updated": "2026-09-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.11977,
+        "output": 0.40423,
+        "cache_read": 0.02395,
+        "input_audio": 1.7966
+      },
+      "canonical_model_id": "bytedance-seed/seed-2.1-lite",
+      "display_name": "Seed 2.1 Lite",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -238,207 +425,9 @@
       }
     },
     {
-      "id": "doubao-seed-2-1-pro-260628",
-      "name": "Seed 2.1 Pro",
-      "description": "Flagship ByteDance Seed 2.1 model for complex multimodal reasoning, coding, and agents",
-      "family": "seed-pro",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-06-23",
-      "last_updated": "2026-06-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 262144,
-        "input": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0.8906,
-        "output": 4.45301,
-        "cache_read": 0.17812
-      },
-      "canonical_model_id": "bytedance-seed/seed-2.1-pro",
-      "display_name": "Seed 2.1 Pro",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "doubao-seed-2-1-turbo-260628",
-      "name": "Seed 2.1 Turbo",
-      "description": "Faster ByteDance Seed 2.1 model for multimodal reasoning and latency-sensitive agent workflows",
-      "family": "seed-turbo",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "medium",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-06-23",
-      "last_updated": "2026-06-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0.4453,
-        "output": 2.22651,
-        "cache_read": 0.08906
-      },
-      "canonical_model_id": "bytedance-seed/seed-2.1-turbo",
-      "display_name": "Seed 2.1 Turbo",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "deepseek-v4-1-flash-261017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
-      "family": "deepseek-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2025-05",
-      "release_date": "2026-10-17",
-      "last_updated": "2026-10-17",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "input": 1048576,
-        "output": 393216
-      },
-      "cost": {
-        "input": 0.14972,
-        "output": 0.59886,
-        "cache_read": 0.00299
-      },
-      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
-      "display_name": "DeepSeek V4.1 Flash 1017",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "doubao-seed-evolving",
-      "name": "Seed Evolving",
-      "description": "Rolling ByteDance Seed model for rapidly updated reasoning, coding, and agent capabilities",
+      "id": "doubao-seed-character-260628",
+      "name": "Seed Character",
+      "description": "ByteDance Seed model optimized for character-driven dialogue and consistent conversational behavior",
       "family": "seed",
       "attachment": true,
       "reasoning": {
@@ -477,17 +466,28 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 1048576,
-        "input": 1048576,
-        "output": 262144
+        "context": 131072,
+        "input": 131072,
+        "output": 32768
       },
       "cost": {
-        "input": 0.8906,
-        "output": 4.45301,
-        "cache_read": 0.17812
+        "input": 0.11875,
+        "output": 0.29687,
+        "cache_read": 0.02375,
+        "tiers": [
+          {
+            "input": 0.17812,
+            "output": 0.8906,
+            "cache_read": 0.02375,
+            "tier": {
+              "type": "context",
+              "size": 32768
+            }
+          }
+        ]
       },
-      "canonical_model_id": "bytedance-seed/seed-evolving",
-      "display_name": "Seed Evolving",
+      "canonical_model_id": "bytedance-seed/seed-character",
+      "display_name": "Seed Character",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -502,11 +502,11 @@
       }
     },
     {
-      "id": "doubao-seed-2-0-pro-260215",
-      "name": "Seed 2.0 Pro",
-      "description": "Flagship ByteDance Seed 2.0 model for complex multimodal reasoning and long-horizon agent workflows",
-      "family": "seed-pro",
-      "attachment": true,
+      "id": "glm-5-2-260617",
+      "name": "GLM-5.2",
+      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
+      "family": "glm",
+      "attachment": false,
       "reasoning": {
         "supported": true,
         "default": true
@@ -516,9 +516,8 @@
           "type": "effort",
           "values": [
             "none",
-            "low",
-            "medium",
-            "high"
+            "high",
+            "max"
           ]
         }
       ],
@@ -527,54 +526,30 @@
         "field": "reasoning_content"
       },
       "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-02-14",
-      "last_updated": "2026-02-14",
+      "temperature": true,
+      "release_date": "2026-06-13",
+      "last_updated": "2026-06-13",
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
+          "text"
         ],
         "output": [
           "text"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
-        "context": 262144,
-        "input": 229376,
+        "context": 1048576,
+        "input": 1048576,
         "output": 131072
       },
-      "status": "deprecated",
       "cost": {
-        "input": 0.47499,
-        "output": 2.37494,
-        "cache_read": 0.095,
-        "tiers": [
-          {
-            "input": 0.71248,
-            "output": 3.56241,
-            "cache_read": 0.1425,
-            "tier": {
-              "type": "context",
-              "size": 32768
-            }
-          },
-          {
-            "input": 1.42496,
-            "output": 7.12482,
-            "cache_read": 0.28499,
-            "tier": {
-              "type": "context",
-              "size": 131072
-            }
-          }
-        ]
+        "input": 1.18747,
+        "output": 4.15615,
+        "cache_read": 0.29687
       },
-      "canonical_model_id": "bytedance-seed/seed-2.0-pro",
-      "display_name": "Seed 2.0 Pro",
+      "canonical_model_id": "zhipuai/glm-5.2",
+      "display_name": "GLM-5.2",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -655,39 +630,21 @@
       }
     },
     {
-      "id": "glm-5-4-261123",
-      "name": "GLM-5.4",
-      "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
-      "family": "glm",
-      "attachment": true,
+      "id": "doubao-seed-translation-250915",
+      "name": "Seed Translation",
+      "description": "ByteDance Seed 7B multilingual translation model covering 28 languages, with 4K context",
+      "family": "seed-translation",
+      "attachment": false,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "release_date": "2026-11-23",
-      "last_updated": "2026-11-23",
+      "release_date": "2025-09-15",
+      "last_updated": "2025-09-15",
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
+          "text"
         ],
         "output": [
           "text"
@@ -695,29 +652,20 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 1048576,
-        "input": 1048576,
-        "output": 131072
+        "context": 4000,
+        "input": 1000,
+        "output": 3000
+      },
+      "provider": {
+        "npm": "@ai-sdk/openai"
       },
       "cost": {
-        "input": 1.19808,
-        "output": 4.19328,
-        "cache_read": 0.29952
+        "input": 0.17989,
+        "output": 0.53966
       },
-      "canonical_model_id": "zhipuai/glm-5.4",
-      "display_name": "GLM-5.4",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      }
+      "canonical_model_id": "bytedance-seed/seed-translation",
+      "display_name": "Seed Translation",
+      "type": "chat"
     },
     {
       "id": "deepseek-v4-flash-ga-260731",
@@ -784,9 +732,9 @@
       }
     },
     {
-      "id": "deepseek-v4-1-flash-260910",
-      "name": "DeepSeek V4.1 Flash",
-      "description": "DeepSeek V4.1 Flash model for reasoning and agentic coding",
+      "id": "deepseek-v4-1-flash-261017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
       "family": "deepseek-flash",
       "attachment": true,
       "reasoning": {
@@ -811,8 +759,8 @@
       "structured_output": true,
       "temperature": true,
       "knowledge": "2025-05",
-      "release_date": "2026-09-10",
-      "last_updated": "2026-09-10",
+      "release_date": "2026-10-17",
+      "last_updated": "2026-10-17",
       "modalities": {
         "input": [
           "text",
@@ -835,8 +783,8 @@
         "output": 0.59886,
         "cache_read": 0.00299
       },
-      "canonical_model_id": "deepseek/deepseek-v4.1-flash",
-      "display_name": "DeepSeek V4.1 Flash",
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash 1017",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -939,10 +887,10 @@
       }
     },
     {
-      "id": "doubao-seed-2-0-lite-260428",
-      "name": "Seed 2.0 Lite",
-      "description": "Cost-efficient ByteDance Seed 2.0 model for production chat, analysis, and structured generation",
-      "family": "seed-lite",
+      "id": "doubao-seed-evolving",
+      "name": "Seed Evolving",
+      "description": "Rolling ByteDance Seed model for rapidly updated reasoning, coding, and agent capabilities",
+      "family": "seed",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -965,13 +913,12 @@
       },
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-02-14",
-      "last_updated": "2026-02-14",
+      "release_date": "2026-06-23",
+      "last_updated": "2026-06-23",
       "modalities": {
         "input": [
           "text",
           "image",
-          "audio",
           "video",
           "pdf"
         ],
@@ -981,103 +928,17 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 262144,
-        "input": 229376,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.08906,
-        "output": 0.53436,
-        "cache_read": 0.01781,
-        "input_audio": 1.3359,
-        "tiers": [
-          {
-            "input": 0.13359,
-            "output": 0.80154,
-            "cache_read": 0.02672,
-            "tier": {
-              "type": "context",
-              "size": 32768
-            }
-          },
-          {
-            "input": 0.26718,
-            "output": 1.60308,
-            "cache_read": 0.05344,
-            "tier": {
-              "type": "context",
-              "size": 131072
-            }
-          }
-        ]
-      },
-      "canonical_model_id": "bytedance-seed/seed-2.0-lite",
-      "display_name": "Seed 2.0 Lite",
-      "type": "chat",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "continuation": [
-            "thinking_blocks"
-          ],
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary"
-        }
-      }
-    },
-    {
-      "id": "glm-5-3-flash-260828",
-      "name": "GLM-5.3-Flash",
-      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
-      "family": "glm-flash",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
         "context": 1048576,
         "input": 1048576,
-        "output": 131072
+        "output": 262144
       },
       "cost": {
-        "input": 0.11875,
-        "output": 0.41563,
-        "cache_read": 0.03414
+        "input": 0.8906,
+        "output": 4.45301,
+        "cache_read": 0.17812
       },
-      "canonical_model_id": "zhipuai/glm-5.3-flash",
-      "display_name": "GLM-5.3-Flash",
+      "canonical_model_id": "bytedance-seed/seed-evolving",
+      "display_name": "Seed Evolving",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -1155,10 +1016,10 @@
       }
     },
     {
-      "id": "doubao-seed-2-1-lite-260915",
-      "name": "Seed 2.1 Lite",
-      "description": "Omnimodal ByteDance Seed 2.1 model with native text, vision, and audio understanding, 1M context, and improved coding and agent task completion",
-      "family": "seed-lite",
+      "id": "glm-5-3-flash-260828",
+      "name": "GLM-5.3-Flash",
+      "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
+      "family": "glm-flash",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -1168,10 +1029,9 @@
         {
           "type": "effort",
           "values": [
-            "none",
             "low",
-            "medium",
-            "high"
+            "high",
+            "max"
           ]
         }
       ],
@@ -1181,13 +1041,12 @@
       },
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-09-15",
-      "last_updated": "2026-09-15",
+      "release_date": "2026-08-26",
+      "last_updated": "2026-08-26",
       "modalities": {
         "input": [
           "text",
           "image",
-          "audio",
           "video",
           "pdf"
         ],
@@ -1195,20 +1054,19 @@
           "text"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
         "context": 1048576,
         "input": 1048576,
-        "output": 262144
+        "output": 131072
       },
       "cost": {
-        "input": 0.11977,
-        "output": 0.40423,
-        "cache_read": 0.02395,
-        "input_audio": 1.7966
+        "input": 0.11875,
+        "output": 0.41563,
+        "cache_read": 0.03414
       },
-      "canonical_model_id": "bytedance-seed/seed-2.1-lite",
-      "display_name": "Seed 2.1 Lite",
+      "canonical_model_id": "zhipuai/glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
@@ -1223,10 +1081,142 @@
       }
     },
     {
-      "id": "doubao-seed-character-260628",
-      "name": "Seed Character",
-      "description": "ByteDance Seed model optimized for character-driven dialogue and consistent conversational behavior",
-      "family": "seed",
+      "id": "deepseek-v4-1-flash-260910",
+      "name": "DeepSeek V4.1 Flash",
+      "description": "DeepSeek V4.1 Flash model for reasoning and agentic coding",
+      "family": "deepseek-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-05",
+      "release_date": "2026-09-10",
+      "last_updated": "2026-09-10",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.14972,
+        "output": 0.59886,
+        "cache_read": 0.00299
+      },
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "glm-5-4-261123",
+      "name": "GLM-5.4",
+      "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+      "family": "glm",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-11-23",
+      "last_updated": "2026-11-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.19808,
+        "output": 4.19328,
+        "cache_read": 0.29952
+      },
+      "canonical_model_id": "zhipuai/glm-5.4",
+      "display_name": "GLM-5.4",
+      "type": "chat",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "doubao-seed-2-0-pro-260215",
+      "name": "Seed 2.0 Pro",
+      "description": "Flagship ByteDance Seed 2.0 model for complex multimodal reasoning and long-horizon agent workflows",
+      "family": "seed-pro",
       "attachment": true,
       "reasoning": {
         "supported": true,
@@ -1248,9 +1238,9 @@
         "field": "reasoning_content"
       },
       "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-06-23",
-      "last_updated": "2026-06-23",
+      "temperature": false,
+      "release_date": "2026-02-14",
+      "last_updated": "2026-02-14",
       "modalities": {
         "input": [
           "text",
@@ -1264,28 +1254,38 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 131072,
-        "input": 131072,
-        "output": 32768
+        "context": 262144,
+        "input": 229376,
+        "output": 131072
       },
+      "status": "deprecated",
       "cost": {
-        "input": 0.11875,
-        "output": 0.29687,
-        "cache_read": 0.02375,
+        "input": 0.47499,
+        "output": 2.37494,
+        "cache_read": 0.095,
         "tiers": [
           {
-            "input": 0.17812,
-            "output": 0.8906,
-            "cache_read": 0.02375,
+            "input": 0.71248,
+            "output": 3.56241,
+            "cache_read": 0.1425,
             "tier": {
               "type": "context",
               "size": 32768
             }
+          },
+          {
+            "input": 1.42496,
+            "output": 7.12482,
+            "cache_read": 0.28499,
+            "tier": {
+              "type": "context",
+              "size": 131072
+            }
           }
         ]
       },
-      "canonical_model_id": "bytedance-seed/seed-character",
-      "display_name": "Seed Character",
+      "canonical_model_id": "bytedance-seed/seed-2.0-pro",
+      "display_name": "Seed 2.0 Pro",
       "type": "chat",
       "extra_capabilities": {
         "reasoning": {
