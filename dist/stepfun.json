@@ -6,42 +6,6 @@
   "display_name": "StepFun (China)",
   "models": [
     {
-      "id": "stepaudio-2.5-chat",
-      "name": "StepAudio 2.5 Chat",
-      "description": "Speech-understanding chat model that reads tone, hesitation and laughter in audio input and replies in text",
-      "family": "step-audio",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2026-05-09",
-      "last_updated": "2026-05-09",
-      "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "cost": {
-        "input": 1.9463,
-        "output": 4.7909,
-        "cache_read": 0.44915
-      },
-      "canonical_model_id": "stepfun/stepaudio-2.5-chat",
-      "display_name": "StepAudio 2.5 Chat",
-      "type": "chat"
-    },
-    {
       "id": "step-5",
       "name": "Step 5",
       "description": "StepFun's flagship model for agentic work, coding and professional tasks, with native text, image and video input and a 1M-token context window",
@@ -140,36 +104,41 @@
       "display_name": "StepAudio 2.5 TTS"
     },
     {
-      "id": "step-tts-2",
-      "type": "speech",
-      "name": "Step TTS 2",
-      "description": "Speech generation model for controllable voice, narration, and audio delivery",
-      "family": "step-tts",
-      "attachment": false,
+      "id": "step-1o-turbo-vision",
+      "name": "Step-1o Turbo Vision",
+      "description": "Fast StepFun vision model for image and video understanding with text output",
+      "family": "step-vision",
+      "attachment": true,
       "reasoning": {
         "supported": false
       },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-03-01",
-      "last_updated": "2026-07-02",
+      "tool_call": true,
+      "temperature": true,
+      "release_date": "2025-01-21",
+      "last_updated": "2025-01-21",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
-          "audio"
+          "text"
         ]
       },
       "open_weights": false,
       "limit": {
-        "context": 8192,
-        "output": 8192
+        "context": 32768,
+        "output": 32768
       },
-      "provider": {
-        "npm": "@ai-sdk/openai"
+      "cost": {
+        "input": 0.37429,
+        "output": 1.1977,
+        "cache_read": 0.074858
       },
-      "display_name": "Step TTS 2"
+      "canonical_model_id": "stepfun/step-1o-turbo-vision",
+      "display_name": "Step-1o Turbo Vision",
+      "type": "chat"
     },
     {
       "id": "step-3.5-flash-2603",
@@ -299,6 +268,38 @@
       "type": "chat"
     },
     {
+      "id": "stepaudio-2.5-asr",
+      "type": "transcription",
+      "name": "StepAudio 2.5 ASR",
+      "description": "Speech transcription model for accurate audio-to-text and captioning workflows",
+      "family": "step-asr",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-04-24",
+      "last_updated": "2026-07-02",
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "provider": {
+        "npm": "@ai-sdk/openai"
+      },
+      "display_name": "StepAudio 2.5 ASR"
+    },
+    {
       "id": "step-5-preview",
       "name": "Step 5 Preview",
       "description": "StepFun frontier model for large-scale agent applications, coding, and knowledge work",
@@ -380,21 +381,53 @@
       "vision": true
     },
     {
-      "id": "stepaudio-2.5-asr",
-      "type": "transcription",
-      "name": "StepAudio 2.5 ASR",
-      "description": "Speech transcription model for accurate audio-to-text and captioning workflows",
-      "family": "step-asr",
-      "attachment": true,
+      "id": "step-tts-2",
+      "type": "speech",
+      "name": "Step TTS 2",
+      "description": "Speech generation model for controllable voice, narration, and audio delivery",
+      "family": "step-tts",
+      "attachment": false,
       "reasoning": {
         "supported": false
       },
       "tool_call": false,
       "temperature": false,
-      "release_date": "2026-04-24",
+      "release_date": "2026-03-01",
       "last_updated": "2026-07-02",
       "modalities": {
         "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "provider": {
+        "npm": "@ai-sdk/openai"
+      },
+      "display_name": "Step TTS 2"
+    },
+    {
+      "id": "stepaudio-2.5-chat",
+      "name": "StepAudio 2.5 Chat",
+      "description": "Speech-understanding chat model that reads tone, hesitation and laughter in audio input and replies in text",
+      "family": "step-audio",
+      "attachment": true,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2026-05-09",
+      "last_updated": "2026-05-09",
+      "modalities": {
+        "input": [
+          "text",
           "audio"
         ],
         "output": [
@@ -406,10 +439,14 @@
         "context": 8192,
         "output": 8192
       },
-      "provider": {
-        "npm": "@ai-sdk/openai"
+      "cost": {
+        "input": 1.9463,
+        "output": 4.7909,
+        "cache_read": 0.44915
       },
-      "display_name": "StepAudio 2.5 ASR"
+      "canonical_model_id": "stepfun/stepaudio-2.5-chat",
+      "display_name": "StepAudio 2.5 Chat",
+      "type": "chat"
     },
     {
       "id": "step-3.5-flash",
@@ -471,43 +508,6 @@
           ]
         }
       },
-      "type": "chat"
-    },
-    {
-      "id": "step-1o-turbo-vision",
-      "name": "Step-1o Turbo Vision",
-      "description": "Fast StepFun vision model for image and video understanding with text output",
-      "family": "step-vision",
-      "attachment": true,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": true,
-      "temperature": true,
-      "release_date": "2025-01-21",
-      "last_updated": "2025-01-21",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 32768,
-        "output": 32768
-      },
-      "cost": {
-        "input": 0.37429,
-        "output": 1.1977,
-        "cache_read": 0.074858
-      },
-      "canonical_model_id": "stepfun/step-1o-turbo-vision",
-      "display_name": "Step-1o Turbo Vision",
       "type": "chat"
     }
   ]
