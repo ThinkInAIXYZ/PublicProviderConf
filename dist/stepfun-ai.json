@@ -6,18 +6,35 @@
   "display_name": "StepFun (Global)",
   "models": [
     {
-      "id": "step-1o-turbo-vision",
-      "name": "Step-1o Turbo Vision",
-      "description": "Fast StepFun vision model for image and video understanding with text output",
-      "family": "step-vision",
+      "id": "step-5",
+      "name": "Step 5",
+      "description": "StepFun's flagship model for agentic work, coding and professional tasks, with native text, image and video input and a 1M-token context window",
+      "family": "step",
       "attachment": true,
       "reasoning": {
-        "supported": false
+        "supported": true,
+        "default": true
       },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
       "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2025-01-21",
-      "last_updated": "2025-01-21",
+      "release_date": "2026-12-01",
+      "last_updated": "2026-12-01",
       "modalities": {
         "input": [
           "text",
@@ -30,49 +47,29 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 32768,
-        "output": 32768
+        "context": 1000000,
+        "input": 1000000,
+        "output": 65536
       },
       "cost": {
-        "input": 0.36,
-        "output": 1.15,
-        "cache_read": 0.07
+        "input": 1,
+        "output": 2.7,
+        "cache_read": 0.1
       },
-      "canonical_model_id": "stepfun/step-1o-turbo-vision",
-      "display_name": "Step-1o Turbo Vision",
+      "canonical_model_id": "stepfun/step-5",
+      "display_name": "Step 5",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      },
       "type": "chat"
-    },
-    {
-      "id": "stepaudio-2.5-tts",
-      "type": "speech",
-      "name": "StepAudio 2.5 TTS",
-      "description": "Speech generation model for controllable voice, narration, and audio delivery",
-      "family": "step-tts",
-      "attachment": false,
-      "reasoning": {
-        "supported": false
-      },
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-04-16",
-      "last_updated": "2026-07-02",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "audio"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 8192,
-        "output": 8192
-      },
-      "provider": {
-        "npm": "@ai-sdk/openai"
-      },
-      "display_name": "StepAudio 2.5 TTS"
     },
     {
       "id": "step-5-preview",
@@ -155,72 +152,6 @@
       "vision": true
     },
     {
-      "id": "step-5",
-      "name": "Step 5",
-      "description": "StepFun's flagship model for agentic work, coding and professional tasks, with native text, image and video input and a 1M-token context window",
-      "family": "step",
-      "attachment": true,
-      "reasoning": {
-        "supported": true,
-        "default": true
-      },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-12-01",
-      "last_updated": "2026-12-01",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "input": 1000000,
-        "output": 65536
-      },
-      "cost": {
-        "input": 1,
-        "output": 2.7,
-        "cache_read": 0.1
-      },
-      "canonical_model_id": "stepfun/step-5",
-      "display_name": "Step 5",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      },
-      "type": "chat"
-    },
-    {
       "id": "step-3.5-flash",
       "name": "Step 3.5 Flash",
       "description": "StepFun flash lane for quick reasoning and coding assistance",
@@ -283,6 +214,100 @@
       "type": "chat"
     },
     {
+      "id": "stepaudio-2.5-tts",
+      "type": "speech",
+      "name": "StepAudio 2.5 TTS",
+      "description": "Speech generation model for controllable voice, narration, and audio delivery",
+      "family": "step-tts",
+      "attachment": false,
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-04-16",
+      "last_updated": "2026-07-02",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 8192,
+        "output": 8192
+      },
+      "provider": {
+        "npm": "@ai-sdk/openai"
+      },
+      "display_name": "StepAudio 2.5 TTS"
+    },
+    {
+      "id": "step-3.5-flash-2603",
+      "name": "Step 3.5 Flash 2603",
+      "description": "StepFun flash model for efficient reasoning, coding, and tool use",
+      "family": "step-flash",
+      "attachment": false,
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-01",
+      "release_date": "2026-04-02",
+      "last_updated": "2026-04-02",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 256000,
+        "input": 256000,
+        "output": 256000
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.3,
+        "cache_read": 0.02
+      },
+      "canonical_model_id": "stepfun/step-3.5-flash-2603",
+      "display_name": "Step 3.5 Flash 2603",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "interleaved": true,
+          "summaries": true,
+          "visibility": "summary",
+          "continuation": [
+            "thinking_blocks"
+          ]
+        }
+      },
+      "type": "chat"
+    },
+    {
       "id": "stepaudio-2.5-asr",
       "type": "transcription",
       "name": "StepAudio 2.5 ASR",
@@ -312,22 +337,23 @@
       "display_name": "StepAudio 2.5 ASR"
     },
     {
-      "id": "stepaudio-2.5-chat",
-      "name": "StepAudio 2.5 Chat",
-      "description": "Speech-understanding chat model that reads tone, hesitation and laughter in audio input and replies in text",
-      "family": "step-audio",
+      "id": "step-1o-turbo-vision",
+      "name": "Step-1o Turbo Vision",
+      "description": "Fast StepFun vision model for image and video understanding with text output",
+      "family": "step-vision",
       "attachment": true,
       "reasoning": {
         "supported": false
       },
-      "tool_call": false,
+      "tool_call": true,
       "temperature": true,
-      "release_date": "2026-05-09",
-      "last_updated": "2026-05-09",
+      "release_date": "2025-01-21",
+      "last_updated": "2025-01-21",
       "modalities": {
         "input": [
           "text",
-          "audio"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -335,16 +361,16 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 8192,
-        "output": 8192
+        "context": 32768,
+        "output": 32768
       },
       "cost": {
-        "input": 1.5,
-        "output": 3.5,
-        "cache_read": 0.3
+        "input": 0.36,
+        "output": 1.15,
+        "cache_read": 0.07
       },
-      "canonical_model_id": "stepfun/stepaudio-2.5-chat",
-      "display_name": "StepAudio 2.5 Chat",
+      "canonical_model_id": "stepfun/step-1o-turbo-vision",
+      "display_name": "Step-1o Turbo Vision",
       "type": "chat"
     },
     {
@@ -413,36 +439,22 @@
       "type": "chat"
     },
     {
-      "id": "step-3.5-flash-2603",
-      "name": "Step 3.5 Flash 2603",
-      "description": "StepFun flash model for efficient reasoning, coding, and tool use",
-      "family": "step-flash",
-      "attachment": false,
+      "id": "stepaudio-2.5-chat",
+      "name": "StepAudio 2.5 Chat",
+      "description": "Speech-understanding chat model that reads tone, hesitation and laughter in audio input and replies in text",
+      "family": "step-audio",
+      "attachment": true,
       "reasoning": {
-        "supported": true,
-        "default": true
+        "supported": false
       },
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
+      "tool_call": false,
       "temperature": true,
-      "knowledge": "2025-01",
-      "release_date": "2026-04-02",
-      "last_updated": "2026-04-02",
+      "release_date": "2026-05-09",
+      "last_updated": "2026-05-09",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "audio"
         ],
         "output": [
           "text"
@@ -450,28 +462,16 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 256000,
-        "input": 256000,
-        "output": 256000
+        "context": 8192,
+        "output": 8192
       },
       "cost": {
-        "input": 0.1,
-        "output": 0.3,
-        "cache_read": 0.02
+        "input": 1.5,
+        "output": 3.5,
+        "cache_read": 0.3
       },
-      "canonical_model_id": "stepfun/step-3.5-flash-2603",
-      "display_name": "Step 3.5 Flash 2603",
-      "extra_capabilities": {
-        "reasoning": {
-          "supported": true,
-          "interleaved": true,
-          "summaries": true,
-          "visibility": "summary",
-          "continuation": [
-            "thinking_blocks"
-          ]
-        }
-      },
+      "canonical_model_id": "stepfun/stepaudio-2.5-chat",
+      "display_name": "StepAudio 2.5 Chat",
       "type": "chat"
     }
   ]
