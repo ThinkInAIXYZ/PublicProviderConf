@@ -73,7 +73,7 @@ export class AtlaraProvider implements Provider {
 
   constructor(apiUrl: string) {
     this.apiUrl = apiUrl;
-    this.client = axios.create();
+    this.client = axios.create({ timeout: 30_000 });
   }
 
   async fetchModels(): Promise<ModelInfo[]> {
@@ -84,9 +84,9 @@ export class AtlaraProvider implements Provider {
         .map(mapAtlaraModel)
         .filter((model): model is ModelInfo => model !== null);
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      console.warn('⚠️  Failed to fetch Atlara models, returning empty list', reason);
-      return [];
+      throw new Error(
+        `Failed to fetch Atlara models: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 

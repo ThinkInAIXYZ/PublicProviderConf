@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ATLARA_DEFAULT_MAX_TOKENS, AtlaraModel, mapAtlaraModel } from './AtlaraProvider';
+import { ATLARA_DEFAULT_MAX_TOKENS, AtlaraModel, AtlaraProvider, mapAtlaraModel } from './AtlaraProvider';
 import { ModelType } from '../models/model-info';
 
 test('maps an open chat model from the public catalogue', () => {
@@ -64,4 +64,15 @@ test('skips non-chat, deprecated and incomplete entries', () => {
   );
   assert.equal(mapAtlaraModel({ model_id: ' ', capabilities: ['chat'], context_window: 1000 }), null);
   assert.equal(mapAtlaraModel({ model_id: 'no-context', capabilities: ['chat'] }), null);
+});
+
+test('propagates request failures instead of returning an empty catalogue', async () => {
+  const provider = new AtlaraProvider('https://api.atlara.ai/v1/model-catalogue');
+  (provider as unknown as { client: { get: () => Promise<never> } }).client = {
+    get: async () => {
+      throw new Error('Request failed with status code 500');
+    },
+  };
+
+  await assert.rejects(provider.fetchModels(), /Failed to fetch Atlara models: Request failed with status code 500/);
 });
