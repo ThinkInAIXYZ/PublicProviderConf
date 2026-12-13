@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createModelsDevModel } from '../models/models-dev';
+import { mergeProviderWithTemplate } from '../templates/models-dev-template-manager';
 import { ZenMuxProvider } from './ZenMuxProvider';
 
 test('uses ZenMux token limits ahead of matched provider limits', async () => {
@@ -45,4 +46,52 @@ test('uses ZenMux token limits ahead of matched provider limits', async () => {
     [rawOnly, 8192, 4096],
   ]);
   assert.equal(models[0].tool_call, true);
+});
+
+test('live ZenMux model fields win before and after a manual template merge', async () => {
+  const qwen = 'qwen/qwen3-vl-plus';
+  const m2 = 'minimax/minimax-m2';
+  const template = {
+    id: 'zenmux',
+    name: 'ZenMux',
+    models: [
+      {
+        id: qwen, name: 'Qwen', type: 'image-generation',
+        modalities: { input: ['text', 'image'], output: ['image'] },
+        tool_call: true,
+      },
+      {
+        id: m2, name: 'M2', tool_call: true, reasoning: { supported: false },
+        cost: { input: 0.2, output: 1, cache_read: 0.03 },
+        limit: { context: 1000000, output: 500000 },
+      },
+    ],
+  };
+  const price = (value: number) => ({ value, unit: 'perMTokens', currency: 'USD' });
+  const data = [
+    { id: qwen, input_modalities: ['text', 'image', 'video'], output_modalities: ['text'],
+      capabilities: { tool_calling: false, attachments: false } },
+    { id: m2, context_length: 204800, max_tokens: 128000,
+      capabilities: { reasoning: true },
+      pricings: { prompt: [price(0.3), price(0.6)], completion: [price(1.2)], input_cache_write: [price(0.375)] } },
+  ];
+  const endpoint = `data:application/json,${encodeURIComponent(JSON.stringify({ data }))}`;
+  const models = (await new ZenMuxProvider(endpoint, { providers: [template] }).fetchModels())
+    .map(createModelsDevModel);
+  const live = { id: 'zenmux', name: 'ZenMux', models };
+  for (const actual of [live, mergeProviderWithTemplate(live, template, { preferProviderModels: true })]) {
+    assert.deepEqual(actual.models[0].modalities, { input: ['text', 'image', 'video'], output: ['text'] });
+    assert.equal(actual.models[0].type, 'chat');
+    assert.equal(actual.models[0].tool_call, false);
+    assert.equal(actual.models[0].attachment, false);
+
+    assert.deepEqual(actual.models[1].cost, {
+      input: 0.3, output: 1.2, cache_read: 0.03, cache_write: 0.375,
+    });
+    assert.equal(actual.models[1].tool_call, true, 'absence must not clear the fallback');
+    const reasoning = actual.models[1].reasoning;
+    assert.equal(typeof reasoning === 'object' ? reasoning.supported : reasoning, true);
+    assert.equal(actual.models[1].limit?.context, 204800);
+    assert.equal(actual.models[1].limit?.output, 128000);
+  }
 });

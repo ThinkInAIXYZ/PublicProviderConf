@@ -113,18 +113,20 @@ function determineModelType(id: string, modalities?: ModelModalities): ModelType
   if (normalizedId.includes('rerank')) {
     return ModelType.Rerank;
   }
-  if (normalizedId.includes('image') || normalizedId.includes('diffusion')) {
+  // Explicit live outputs distinguish vision/chat inputs from generated media.
+  const output = modalities?.output;
+  if (output?.length) {
+    if (output.some(value => ['image', 'video'].includes(value))) {
+      return ModelType.ImageGeneration;
+    }
+    if (output.includes('audio')) {
+      return ModelType.Audio;
+    }
+  }
+  if (!output?.length && (normalizedId.includes('image') || normalizedId.includes('diffusion'))) {
     return ModelType.ImageGeneration;
   }
   if (normalizedId.includes('audio') || normalizedId.includes('speech') || normalizedId.includes('tts')) {
-    return ModelType.Audio;
-  }
-
-  const output = modalities?.output ?? [];
-  if (output.some(value => value.includes('image') || value.includes('video'))) {
-    return ModelType.ImageGeneration;
-  }
-  if (output.some(value => value.includes('audio'))) {
     return ModelType.Audio;
   }
 
@@ -135,7 +137,12 @@ function parsePricingValue(list?: ZenMuxPricingEntry[] | null): number | undefin
   if (!Array.isArray(list) || list.length === 0) {
     return undefined;
   }
-  return toNumber(list[0]?.value);
+  const tier = list[0];
+  if ((tier?.unit && tier.unit !== 'perMTokens') || (tier?.currency && tier.currency !== 'USD')) {
+    return undefined;
+  }
+  const value = toNumber(tier?.value);
+  return value !== undefined && Number.isFinite(value) && value >= 0 ? value : undefined;
 }
 
 function buildCost(pricings?: ZenMuxPricings | null): ModelCost | undefined {
@@ -469,13 +476,6 @@ export class ZenMuxProvider implements Provider {
       upstreamOutput ??
         toTokenCount(matchedModel?.max_output_tokens) ?? toTokenCount(matchedModel?.limit?.output),
     );
-    if (matchedModel) {
-      return {
-        model: mapModelsDevModel(matchedModel, id, tokenCounts, nameOverride),
-        source,
-      };
-    }
-
     const name = nameOverride || id;
     const inputModalities = normalizeModalities(raw.input_modalities);
     const outputModalities = normalizeModalities(raw.output_modalities);
@@ -484,9 +484,47 @@ export class ZenMuxProvider implements Provider {
     const { contextLength, maxTokens } = tokenCounts;
 
     const capabilities = raw.capabilities ?? undefined;
-    const functionCall = Boolean(capabilities?.tool_calling || capabilities?.function_calling);
+    const toolCall = capabilities?.tool_calling ?? capabilities?.function_calling;
+    const cost = buildCost(raw.pricings);
+
+    if (matchedModel) {
+      const matched = mapModelsDevModel(matchedModel, id, tokenCounts, nameOverride);
+      if (inputModalities || outputModalities) {
+        matched.modalities = {
+          ...matched.modalities,
+          ...(inputModalities ? { input: inputModalities } : {}),
+          ...(outputModalities ? { output: outputModalities } : {}),
+        };
+      }
+      if (outputModalities) {
+        matched.type = determineModelType(id, matched.modalities);
+      }
+      if (typeof capabilities?.vision === 'boolean') {
+        matched.vision = capabilities.vision;
+      } else if (inputModalities || hasVisionCapability({ output: outputModalities })) {
+        matched.vision = hasVisionCapability(matched.modalities);
+      }
+      if (typeof toolCall === 'boolean') {
+        matched.functionCall = matched.toolCall = toolCall;
+      }
+      if (typeof capabilities?.attachments === 'boolean') {
+        matched.attachment = capabilities.attachments;
+      }
+      if (typeof capabilities?.reasoning === 'boolean') {
+        // Keep richer matched toggle settings when live data confirms support.
+        matched.reasoning = capabilities.reasoning && typeof matched.reasoning === 'object'
+          ? normalizeToggleInPlace({ ...matched.reasoning, supported: true })
+          : capabilities.reasoning;
+      }
+      if (cost) {
+        matched.cost = { ...matched.cost, ...cost };
+      }
+      return { model: matched, source };
+    }
+
+    const functionCall = Boolean(toolCall);
     const reasoning = Boolean(capabilities?.reasoning);
-    const vision = Boolean(capabilities?.vision) || hasVisionCapability(modalities);
+    const vision = capabilities?.vision ?? hasVisionCapability(modalities);
 
     const overrides: Partial<
       Omit<
@@ -501,7 +539,6 @@ export class ZenMuxProvider implements Provider {
     if (capabilities?.attachments !== undefined) {
       overrides.attachment = capabilities.attachments;
     }
-    const cost = buildCost(raw.pricings);
     if (cost) {
       overrides.cost = cost;
     }

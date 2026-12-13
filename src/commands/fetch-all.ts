@@ -156,7 +156,9 @@ export async function fetchAllProviders(outputDir: string): Promise<ModelsDevApi
         if (template) {
           templatesById.delete(normalizedId);
         }
-        return mergeProviderWithTemplate(provider, template);
+        return mergeProviderWithTemplate(provider, template, {
+          preferProviderModels: normalizedId === 'zenmux',
+        });
       })
       .filter(provider => provider.models.length > 0);
 
