@@ -12,7 +12,8 @@ import { normalizeModelToggles } from '../utils/toggles';
 
 function mergeObjects<T extends Record<string, any> | undefined>(
   base: T,
-  override: T
+  override: T,
+  fillUndefined = false,
 ): T {
   if (!base && !override) {
     return undefined as T;
@@ -23,7 +24,10 @@ function mergeObjects<T extends Record<string, any> | undefined>(
   if (!override) {
     return (base ? { ...base } : undefined) as T;
   }
-  return { ...base, ...override } as T;
+  const fields = fillUndefined
+    ? Object.fromEntries(Object.entries(override).filter(([, value]) => value !== undefined))
+    : override;
+  return { ...base, ...fields } as T;
 }
 
 function mergeStringArrays(base?: string[], override?: string[]): string[] | undefined {
@@ -183,11 +187,11 @@ function mergeModels(
           }
         }
       }
-      combined.metadata = mergeObjects(fallback.metadata, preferred.metadata);
-      combined.modalities = mergeObjects(fallback.modalities, preferred.modalities);
-      combined.cost = mergeObjects(fallback.cost, preferred.cost);
-      combined.limit = mergeObjects(fallback.limit, preferred.limit);
-      combined.extra_capabilities = mergeObjects(fallback.extra_capabilities, preferred.extra_capabilities);
+      combined.metadata = mergeObjects(fallback.metadata, preferred.metadata, preferBase);
+      combined.modalities = mergeObjects(fallback.modalities, preferred.modalities, preferBase);
+      combined.cost = mergeObjects(fallback.cost, preferred.cost, preferBase);
+      combined.limit = mergeObjects(fallback.limit, preferred.limit, preferBase);
+      combined.extra_capabilities = mergeObjects(fallback.extra_capabilities, preferred.extra_capabilities, preferBase);
 
       applyCapabilitiesToFlags(combined);
 

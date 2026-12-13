@@ -59,6 +59,13 @@ interface ZenMuxResponse {
   object?: string;
 }
 
+interface ZenMuxCapabilityAuthority {
+  hasToolCall: boolean;
+  hasReasoning: boolean;
+  disablesReasoning: boolean;
+  inferVisionFromModalities: boolean;
+}
+
 type MatchSource = 'models.dev' | 'aihubmix' | 'zenmux';
 
 function toNumber(value: unknown): number | undefined {
@@ -427,6 +434,7 @@ function createProxyDispatcher(): Dispatcher | undefined {
 export class ZenMuxProvider implements Provider {
   private readonly dispatcher?: Dispatcher;
   private readonly modelsDevProviders: ModelsDevProvider[];
+  private readonly liveAuthority = new Map<string, ZenMuxCapabilityAuthority>();
 
   constructor(
     private readonly apiUrl: string,
@@ -459,10 +467,12 @@ export class ZenMuxProvider implements Provider {
     return { source: 'zenmux' };
   }
 
-  private mapRawModel(raw: ZenMuxModel): { model: ModelInfo | null; source: MatchSource } {
+  private mapRawModel(raw: ZenMuxModel):
+    | { model: null }
+    | { model: ModelInfo; source: MatchSource; authority: ZenMuxCapabilityAuthority } {
     const id = (raw.id ?? '').trim();
     if (!id) {
-      return { model: null, source: 'zenmux' };
+      return { model: null };
     }
 
     const nameOverride = raw.display_name?.trim();
@@ -486,6 +496,12 @@ export class ZenMuxProvider implements Provider {
     const capabilities = raw.capabilities ?? undefined;
     const toolCall = capabilities?.tool_calling ?? capabilities?.function_calling;
     const cost = buildCost(raw.pricings);
+    const authority: ZenMuxCapabilityAuthority = {
+      hasToolCall: typeof toolCall === 'boolean' || typeof matchedModel?.tool_call === 'boolean',
+      hasReasoning: typeof capabilities?.reasoning === 'boolean' || matchedModel?.reasoning != null,
+      disablesReasoning: capabilities?.reasoning === false,
+      inferVisionFromModalities: typeof capabilities?.vision !== 'boolean' && Boolean(modalities),
+    };
 
     if (matchedModel) {
       const matched = mapModelsDevModel(matchedModel, id, tokenCounts, nameOverride);
@@ -501,7 +517,7 @@ export class ZenMuxProvider implements Provider {
       }
       if (typeof capabilities?.vision === 'boolean') {
         matched.vision = capabilities.vision;
-      } else if (inputModalities || hasVisionCapability({ output: outputModalities })) {
+      } else if (inputModalities || outputModalities) {
         matched.vision = hasVisionCapability(matched.modalities);
       }
       if (typeof toolCall === 'boolean') {
@@ -519,7 +535,7 @@ export class ZenMuxProvider implements Provider {
       if (cost) {
         matched.cost = { ...matched.cost, ...cost };
       }
-      return { model: matched, source };
+      return { model: matched, source, authority };
     }
 
     const functionCall = Boolean(toolCall);
@@ -567,7 +583,41 @@ export class ZenMuxProvider implements Provider {
         overrides,
       ),
       source: 'zenmux',
+      authority,
     };
+  }
+
+  /**
+   * The internal ModelInfo has boolean defaults. Do not let those defaults
+   * mask unknowns when matching optional catalog fields against a template.
+   */
+  prepareCatalogModels(models: ModelsDevModel[]): void {
+    for (const model of models) {
+      const authority = this.liveAuthority.get(model.id);
+      if (!authority) continue;
+      if (!authority.hasToolCall) delete model.tool_call;
+      if (!authority.hasReasoning) delete model.reasoning;
+    }
+  }
+
+  finalizeCatalogModels(models: ModelsDevModel[]): void {
+    for (const model of models) {
+      const authority = this.liveAuthority.get(model.id);
+      if (!authority) continue;
+      if (authority.inferVisionFromModalities) {
+        model.vision = hasVisionCapability(model.modalities);
+      }
+      if (authority.disablesReasoning) {
+        // Shared portraits and legacy interleaving are hints, not evidence
+        // about a ZenMux route that explicitly disables reasoning.
+        model.reasoning = { supported: false };
+        delete model.interleaved;
+        if (model.extra_capabilities?.reasoning) {
+          const { reasoning: _, ...otherCapabilities } = model.extra_capabilities;
+          model.extra_capabilities = Object.keys(otherCapabilities).length ? otherCapabilities : undefined;
+        }
+      }
+    }
   }
 
   private async fetchRaw(): Promise<ZenMuxModel[]> {
@@ -604,6 +654,7 @@ export class ZenMuxProvider implements Provider {
   async fetchModels(): Promise<ModelInfo[]> {
     console.log('Fetching models from ZenMux API...');
 
+    this.liveAuthority.clear();
     try {
       const rawModels = await this.fetchRaw();
       if (!rawModels.length) {
@@ -618,12 +669,14 @@ export class ZenMuxProvider implements Provider {
       let unmatched = 0;
 
       for (const raw of rawModels) {
-        const { model, source } = this.mapRawModel(raw);
-        if (!model || seen.has(model.id)) {
+        const result = this.mapRawModel(raw);
+        if (!result.model || seen.has(result.model.id)) {
           continue;
         }
+        const { model, source, authority } = result;
         seen.add(model.id);
         models.push(model);
+        this.liveAuthority.set(model.id, authority);
 
         if (source === 'models.dev') {
           matchedModelsDev += 1;
@@ -640,6 +693,7 @@ export class ZenMuxProvider implements Provider {
 
       return models;
     } catch (error) {
+      this.liveAuthority.clear();
       const reason = error instanceof Error ? error.message : String(error);
       console.warn('Warning: Failed to fetch ZenMux models, returning empty list:', reason);
       return [];

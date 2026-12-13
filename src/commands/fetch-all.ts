@@ -11,6 +11,7 @@ import {
   buildAiHubMixTypeMap,
   createModelsDevProvider,
   getProviderId,
+  normalizeProvidersList,
   mergeProviders,
 } from '../models/models-dev';
 import { createProviderInfo, ProviderInfo } from '../models/provider-info';
@@ -115,12 +116,11 @@ export async function fetchAllProviders(outputDir: string): Promise<ModelsDevApi
     const zenmuxConfig = config.providers['zenmux'];
     const zenmuxProviders: ProviderInfo[] = [];
 
-    if (zenmuxConfig?.apiUrl) {
-      const zenmuxProvider = new ZenMuxProvider(
-        zenmuxConfig.apiUrl,
-        baseDataWithTemplates,
-        aihubmixData,
-      );
+    const zenmuxProvider = zenmuxConfig?.apiUrl
+      ? new ZenMuxProvider(zenmuxConfig.apiUrl, baseDataWithTemplates, aihubmixData)
+      : undefined;
+
+    if (zenmuxProvider) {
       const zenmuxModels = await zenmuxProvider.fetchModels();
       if (zenmuxModels.length > 0) {
         const zenmuxInfo = createProviderInfo(
@@ -152,6 +152,9 @@ export async function fetchAllProviders(outputDir: string): Promise<ModelsDevApi
       .map(createModelsDevProvider)
       .map(provider => {
         const normalizedId = normalizeProviderId(provider.id);
+        if (normalizedId === 'zenmux') {
+          zenmuxProvider?.prepareCatalogModels(provider.models);
+        }
         const template = templatesById.get(normalizedId);
         if (template) {
           templatesById.delete(normalizedId);
@@ -188,6 +191,11 @@ export async function fetchAllProviders(outputDir: string): Promise<ModelsDevApi
     const aihubmixReasoningHintMap = buildAiHubMixReasoningHintMap(aihubmixData);
     applyModelsDevTypeFallbacks(aggregatedData, aihubmixTypeMap);
     applyReasoningPortraits(aggregatedData, aihubmixReasoningHintMap);
+
+    const zenmuxCatalog = normalizeProvidersList(aggregatedData.providers).find(
+      provider => normalizeProviderId(getProviderId(provider)) === 'zenmux',
+    );
+    if (hasZenmuxProvider && zenmuxCatalog) zenmuxProvider?.finalizeCatalogModels(zenmuxCatalog.models);
 
     await outputManager.writeAllFiles(aggregatedData);
     await syncVolcengineOutput({ outputDir, logger: console });
