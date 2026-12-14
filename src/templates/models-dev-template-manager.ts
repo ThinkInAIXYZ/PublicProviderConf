@@ -12,7 +12,8 @@ import { normalizeModelToggles } from '../utils/toggles';
 
 function mergeObjects<T extends Record<string, any> | undefined>(
   base: T,
-  override: T
+  override: T,
+  fillUndefined = false,
 ): T {
   if (!base && !override) {
     return undefined as T;
@@ -23,7 +24,10 @@ function mergeObjects<T extends Record<string, any> | undefined>(
   if (!override) {
     return (base ? { ...base } : undefined) as T;
   }
-  return { ...base, ...override } as T;
+  const fields = fillUndefined
+    ? Object.fromEntries(Object.entries(override).filter(([, value]) => value !== undefined))
+    : override;
+  return { ...base, ...fields } as T;
 }
 
 function mergeStringArrays(base?: string[], override?: string[]): string[] | undefined {
@@ -148,6 +152,7 @@ function cloneModel(model: ModelsDevModel): ModelsDevModelRecord {
 function mergeModels(
   base: ModelsDevModel[] = [],
   override: ModelsDevModel[] = [],
+  preferBase = false,
 ): ModelsDevModel[] {
   if (!override.length) {
     return base.slice();
@@ -168,16 +173,25 @@ function mergeModels(
     }
     const existing = merged.get(model.id);
     if (existing) {
+      const [fallback, preferred] = preferBase ? [model, existing] : [existing, model];
       const combined = {
-        ...existing,
-        ...model,
+        ...fallback,
+        ...preferred,
       } as ModelsDevModelRecord;
 
-      combined.metadata = mergeObjects(existing.metadata, model.metadata);
-      combined.modalities = mergeObjects(existing.modalities, model.modalities);
-      combined.cost = mergeObjects(existing.cost, model.cost);
-      combined.limit = mergeObjects(existing.limit, model.limit);
-      combined.extra_capabilities = mergeObjects(existing.extra_capabilities, model.extra_capabilities);
+      if (preferBase) {
+        // Live serializers emit undefined for absent optional fields.
+        for (const [key, value] of Object.entries(fallback)) {
+          if (combined[key] === undefined) {
+            combined[key] = value;
+          }
+        }
+      }
+      combined.metadata = mergeObjects(fallback.metadata, preferred.metadata, preferBase);
+      combined.modalities = mergeObjects(fallback.modalities, preferred.modalities, preferBase);
+      combined.cost = mergeObjects(fallback.cost, preferred.cost, preferBase);
+      combined.limit = mergeObjects(fallback.limit, preferred.limit, preferBase);
+      combined.extra_capabilities = mergeObjects(fallback.extra_capabilities, preferred.extra_capabilities, preferBase);
 
       applyCapabilitiesToFlags(combined);
 
@@ -192,7 +206,8 @@ function mergeModels(
 
 export function mergeProviderWithTemplate(
   provider: ModelsDevProvider,
-  template?: ModelsDevProvider
+  template?: ModelsDevProvider,
+  { preferProviderModels = false }: { preferProviderModels?: boolean } = {},
 ): ModelsDevProvider {
   if (!template) {
     return sanitizeProviderLike(provider) as ModelsDevProvider;
@@ -207,7 +222,10 @@ export function mergeProviderWithTemplate(
   } as ModelsDevProvider & Record<string, unknown>;
 
   merged.metadata = mergeObjects(sanitizedProvider.metadata, sanitizedTemplate.metadata);
-  merged.models = mergeModels(sanitizedProvider.models, sanitizedTemplate.models);
+  merged.models = preferProviderModels
+    // Keep live order and live fields while using the template for undeclared data.
+    ? mergeModels(sanitizedProvider.models, sanitizedTemplate.models, true)
+    : mergeModels(sanitizedProvider.models, sanitizedTemplate.models);
   merged.tags = mergeStringArrays(sanitizedProvider.tags, sanitizedTemplate.tags);
 
   return merged as ModelsDevProvider;
