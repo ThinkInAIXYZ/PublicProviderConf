@@ -7,6 +7,7 @@ export { AiHubMixProvider } from './AiHubMixProvider';
 export { ZenMuxProvider } from './ZenMuxProvider';
 export { CheaperInferenceProvider } from './CheaperInferenceProvider';
 export { ImpactRelayProvider } from './ImpactRelayProvider';
+export { AtlaraProvider } from './AtlaraProvider';
 export { CustomProvider } from './CustomProvider';
 
 export type { Provider } from './Provider';

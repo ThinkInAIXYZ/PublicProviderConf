@@ -108,6 +108,13 @@ export function getDefaultConfig(): AppConfig {
     30
   );
 
+  providers['atlara'] = createProviderConfig(
+    'https://api.atlara.ai/v1/model-catalogue',
+    undefined,
+    10,
+    30
+  );
+
   providers['ollama'] = createProviderConfig(
     'manual-templates/ollama.json',
     undefined,

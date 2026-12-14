@@ -165,6 +165,9 @@ export function createProvider(providerId: string, config: ProviderConfig): Prov
       case 'impact-relay':
         return new providers.ImpactRelayProvider(config.apiUrl);
 
+      case 'atlara':
+        return new providers.AtlaraProvider(config.apiUrl);
+
       case 'groq': {
         const groqApiKey = config.getApiKey();
         if (groqApiKey) {
