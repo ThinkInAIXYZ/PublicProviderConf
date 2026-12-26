@@ -168,6 +168,9 @@ export function createProvider(providerId: string, config: ProviderConfig): Prov
       case 'atlara':
         return new providers.AtlaraProvider(config.apiUrl);
 
+      case 'droprouter':
+        return new providers.DropRouterProvider(config.apiUrl);
+
       case 'groq': {
         const groqApiKey = config.getApiKey();
         if (groqApiKey) {
