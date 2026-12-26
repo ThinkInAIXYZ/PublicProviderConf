@@ -67,3 +67,23 @@ test('propagates request failures instead of returning an empty catalogue', asyn
 
   await assert.rejects(provider.fetchModels(), /Failed to fetch DropRouter models: Request failed with status code 500/);
 });
+
+test('rejects a response without a data array and accepts an empty one', async () => {
+  const provider = new DropRouterProvider('https://droprouter.com/v1/models');
+  const respondWith = (data: unknown) => {
+    (provider as unknown as { client: { get: () => Promise<unknown> } }).client = {
+      get: async () => ({ data }),
+    };
+  };
+
+  for (const body of [{}, { data: null }, { data: {} }, null, '<html></html>']) {
+    respondWith(body);
+    await assert.rejects(
+      provider.fetchModels(),
+      /Failed to fetch DropRouter models: the response has no "data" array/,
+    );
+  }
+
+  respondWith({ data: [] });
+  assert.deepEqual(await provider.fetchModels(), []);
+});
