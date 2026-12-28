@@ -1337,7 +1337,7 @@
       "cost": {
         "input": 1.25,
         "output": 2.5,
-        "cache_read": 0.4,
+        "cache_read": 0.2,
         "tiers": [
           {
             "input": 2.5,
@@ -2016,9 +2016,9 @@
         "output": 65536
       },
       "cost": {
-        "input": 5.4,
-        "output": 27,
-        "cache_read": 0.27
+        "input": 6,
+        "output": 30,
+        "cache_read": 0.3
       },
       "canonical_model_id": "google/gemini-4-neon",
       "display_name": "Gemini 4 Neon (Fast)",
@@ -4922,9 +4922,9 @@
         "output": 64000
       },
       "cost": {
-        "input": 0.417,
-        "output": 1.2505,
-        "cache_read": 0.021
+        "input": 0.834,
+        "output": 2.501,
+        "cache_read": 0.042
       },
       "canonical_model_id": "tencent/hy4",
       "display_name": "Tencent Hy4",
@@ -5535,8 +5535,9 @@
         "output": 524288
       },
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.07,
+        "output": 0.35,
+        "cache_read": 0.002
       },
       "canonical_model_id": "meta/muse-ember-1.1",
       "display_name": "Muse Ember 1.1",
@@ -8070,9 +8071,9 @@
         "api": "https://ai-gateway.vercel.sh/v4/ai"
       },
       "cost": {
-        "input": 1.25,
+        "input": 3,
         "output": 5,
-        "input_audio": 1.25
+        "input_audio": 3
       },
       "canonical_model_id": "openai/gpt-4o-mini-transcribe",
       "display_name": "GPT-4o mini Transcribe"
@@ -8990,9 +8991,9 @@
         "api": "https://ai-gateway.vercel.sh/v4/ai"
       },
       "cost": {
-        "input": 2.5,
+        "input": 6,
         "output": 10,
-        "input_audio": 2.5
+        "input_audio": 6
       },
       "canonical_model_id": "openai/gpt-4o-transcribe",
       "display_name": "GPT-4o Transcribe"
@@ -14609,7 +14610,7 @@
       "cost": {
         "input": 0.95,
         "output": 4,
-        "cache_read": 0.16
+        "cache_read": 0.19
       },
       "canonical_model_id": "moonshotai/kimi-k2.6",
       "display_name": "Kimi K2.6",
@@ -21530,9 +21531,9 @@
         "output": 64000
       },
       "cost": {
-        "input": 0.07,
-        "output": 0.281,
-        "cache_read": 0.003
+        "input": 0.056,
+        "output": 0.2248,
+        "cache_read": 0.0024
       },
       "canonical_model_id": "tencent/hy4.1-flash",
       "display_name": "Tencent Hy4.1 Flash",
@@ -21689,7 +21690,7 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
       "name": "DeepSeek V4.1 Flash 1214 Ultrafast",
-      "description": "Public preview accelerated DeepSeek V4.1 Flash 1214 on Vercel AI Gateway, served by Fireworks.",
+      "description": "Public preview accelerated DeepSeek V4.1 Flash 1214 on Vercel AI Gateway, served by Fireworks. Advertised max output and shared context window are both 1,048,576 tokens; input and generated tokens share that window.",
       "family": "deepseek-flash",
       "attachment": true,
       "reasoning": {
@@ -21710,7 +21711,8 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1048576
+        "context": 1048576,
+        "output": 1048576
       },
       "status": "beta",
       "cost": {
@@ -21721,7 +21723,57 @@
       "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
       "display_name": "DeepSeek V4.1 Flash 1214 Ultrafast",
       "type": "chat",
-      "structured_output": true
+      "structured_output": true,
+      "temperature": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 1024
+        }
+      ]
+    },
+    {
+      "id": "vercel/auto",
+      "name": "Auto",
+      "description": "Public beta automatic routing among Gemini 4 Neon, GPT-6.2 Sol and Gemini Helium. Billed for the selected model and a decision call when one runs; no fixed per-token rate.",
+      "family": "auto",
+      "attachment": true,
+      "reasoning": {
+        "supported": true
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 872000,
+        "output": 128000
+      },
+      "status": "beta",
+      "display_name": "Auto",
+      "type": "chat"
     }
   ]
 }
