@@ -473,6 +473,98 @@
         "output": 8192
       },
       "display_name": "StepAudio 2.5 ASR"
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "description": "Multimodal reasoning model (text, image and video; video URL via Responses API). Default high thinking; none disables thinking. Temperature and penalties have no effect in thinking mode. Off-peak $0.15/$0.60/$0.003, peak $0.30/$1.20/$0.006 per million tokens (input/output/cache read). Peak is weekdays 09:00–12:00 and 14:00–18:00 UTC+8 excluding Chinese public holidays.",
+      "family": "deepseek-flash",
+      "attachment": true,
+      "reasoning": {
+        "supported": true,
+        "default": true,
+        "effort": "high"
+      },
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 384000
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003
+      },
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true,
+          "default_enabled": true,
+          "mode": "effort",
+          "effort_options": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "effort": "high"
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "stepaudio-3-chat",
+      "name": "StepAudio 3 Chat",
+      "description": "Speech-understanding chat model, audio or text in and text out, with tool calling; context length, output limit and adjustable reasoning not confirmed by official docs. USD 0.50 input/3.50 output/0.10 cache read per million tokens. GA 2026-12-18; preview ID retires 2026-12-31 UTC+8.",
+      "family": "step-audio",
+      "attachment": true,
+      "tool_call": true,
+      "release_date": "2026-12-18",
+      "last_updated": "2026-12-18",
+      "modalities": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "cost": {
+        "input": 0.5,
+        "output": 3.5,
+        "cache_read": 0.1
+      },
+      "canonical_model_id": "stepfun/stepaudio-3-chat",
+      "display_name": "StepAudio 3 Chat",
+      "type": "chat"
     }
   ]
 }
