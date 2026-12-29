@@ -619,9 +619,9 @@
         ]
       },
       "cost": {
-        "input": 1.08,
-        "output": 3.0888,
-        "cache_read": 0.108
+        "input": 1.13,
+        "output": 3.24,
+        "cache_read": 0.113
       },
       "limit": {
         "context": 8192,
@@ -4424,9 +4424,9 @@
         ]
       },
       "cost": {
-        "input": 1.08,
-        "output": 3.0888,
-        "cache_read": 0.108
+        "input": 1.13,
+        "output": 3.24,
+        "cache_read": 0.113
       },
       "limit": {
         "context": 1000000,
@@ -5014,8 +5014,9 @@
         ]
       },
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 4,
+        "output": 24,
+        "cache_read": 0.4
       },
       "limit": {
         "context": 128000,
@@ -5303,7 +5304,7 @@
       "cost": {
         "input": 5,
         "output": 10,
-        "cache_read": 2
+        "cache_read": 1.25
       },
       "limit": {
         "context": 8192,
@@ -5345,7 +5346,7 @@
       "cost": {
         "input": 5,
         "output": 10,
-        "cache_read": 2
+        "cache_read": 1.25
       },
       "limit": {
         "context": 8192,
@@ -7664,9 +7665,9 @@
         ]
       },
       "cost": {
-        "input": 0.75,
-        "output": 3.75,
-        "cache_read": 0.075
+        "input": 0.825,
+        "output": 4.125,
+        "cache_read": 0.0825
       },
       "limit": {
         "context": 1048576,
@@ -18328,9 +18329,9 @@
         ]
       },
       "cost": {
-        "input": 1.2,
-        "output": 3.9996,
-        "cache_read": 0.24
+        "input": 0.704225352113,
+        "output": 3.098591549296,
+        "cache_read": 0.169014084507
       },
       "limit": {
         "context": 204800,
@@ -20377,7 +20378,11 @@
         ],
         "source": "public-provider-conf"
       },
-      "vision": true
+      "vision": true,
+      "cost": {
+        "input": 2,
+        "output": 0
+      }
     },
     {
       "id": "flux-2-pro",
@@ -20409,7 +20414,11 @@
         ],
         "source": "public-provider-conf"
       },
-      "vision": true
+      "vision": true,
+      "cost": {
+        "input": 2,
+        "output": 0
+      }
     },
     {
       "id": "glm-4.6",
@@ -23266,8 +23275,8 @@
         ]
       },
       "cost": {
-        "input": 0.492,
-        "output": 1.476
+        "input": 0.25352,
+        "output": 0.76056
       },
       "limit": {
         "context": 16000,
@@ -33823,8 +33832,9 @@
         ]
       },
       "cost": {
-        "input": 0.11,
-        "output": 0.55
+        "input": 0.187,
+        "output": 0.55,
+        "cache_read": 0.11
       },
       "limit": {
         "context": 128000,
@@ -36828,6 +36838,526 @@
       },
       "structured_output": true,
       "attachment": true
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "name": "kimi-k3.2-flash",
+      "display_name": "kimi-k3.2-flash",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "cost": {
+        "input": 0.33,
+        "output": 1.32,
+        "cache_read": 0.0066
+      },
+      "metadata": {
+        "description": "Kimi K3.2 Flash is a smaller model from Moonshot AI for everyday work, optimized for speed and cost efficiency. It offers a 1M-token context window and native image and video input, with capabilities across coding, reasoning, and agentic tasks.",
+        "typeHints": [
+          "llm"
+        ],
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "pricing": {
+          "cache_read": 0.0066,
+          "input": 0.33,
+          "output": 1.32
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true,
+      "limit": {
+        "context": 1048576
+      }
+    },
+    {
+      "id": "coding-kimi-k3.2-flash",
+      "name": "coding-kimi-k3.2-flash",
+      "display_name": "coding-kimi-k3.2-flash",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text"
+        ]
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003
+      },
+      "metadata": {
+        "description": "coding-kimi-k3.2-flash is a coding preview of kimi-k3.2-flash, available for evaluation only. The service is highly unstable and is not recommended for production use. AIHubMix will make the stable API available once it is officially released.",
+        "typeHints": [
+          "llm"
+        ],
+        "inputModalities": [
+          "text"
+        ],
+        "pricing": {
+          "cache_read": 0.003,
+          "input": 0.15,
+          "output": 0.6
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
+      "id": "muse-image-2",
+      "name": "muse-image-2",
+      "display_name": "muse-image-2",
+      "type": "image-generation",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "metadata": {
+        "description": "Muse Image 2 is Meta’s latest image-generation model. It supports text-to-image generation and can also use one or more reference images to accurately match subjects, styles, compositions, or visual effects. You can use natural-language instructions for localized editing, modifying only the specified content while leaving everything else unchanged.\n\nBy feeding each generated result back into the model, you can make iterative adjustments and continuously refine the output. It is suitable for a wide range of creative needs, including portraits, product imagery, posters, scenes, and illustrations.",
+        "typeHints": [
+          "image_generation"
+        ],
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "pricing": {
+          "input": 0,
+          "output": 0
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "muse-video-2",
+      "name": "muse-video-2",
+      "display_name": "muse-video-2",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ]
+      },
+      "metadata": {
+        "description": "Muse Video 2 is Meta’s latest video-generation model. It supports generating videos with audio from text prompts and reference images, videos, and audio. It can produce 720p video clips from 4 to 30 seconds long and supports six aspect ratios ranging from 21:9 to 9:16.\n\nIt can keep characters, products, and visual styles consistent with reference materials; continue video clips you provide; bring characters back using reference assets; and edit existing videos, including adjustments to visual style, camera shots, motion, or sound.",
+        "typeHints": [
+          "video"
+        ],
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "pricing": {
+          "input": 0,
+          "output": 0
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "oc-deepseek-v4-1-flash-economy",
+      "name": "oc-deepseek-v4-1-flash-economy",
+      "display_name": "oc-deepseek-v4-1-flash-economy",
+      "type": "chat",
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "tool_call": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "cost": {
+        "input": 0.0375,
+        "output": 0.15,
+        "cache_read": 0.0008
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 1000000
+      },
+      "metadata": {
+        "description": "DeepSeek V4.1 Flash Economy trades speed for cost efficiency. It is priced lower than the standard version but has slower generation, a longer time to first token, and lower output speed. It is built for large-scale, latency-insensitive, cost-sensitive workloads, including offline batch processing, background agents, and data synthesis. It supports tool calling, a 1M-token context window, and the Chat Completions, Responses, and Anthropic Messages APIs.",
+        "typeHints": [
+          "llm"
+        ],
+        "features": [
+          "thinking",
+          "tools",
+          "function_calling",
+          "structured_outputs",
+          "web"
+        ],
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "pricing": {
+          "cache_read": 0.0008,
+          "input": 0.0375,
+          "output": 0.15
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true,
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
+    },
+    {
+      "id": "doubao-seed-2-2-turbo",
+      "name": "doubao-seed-2-2-turbo",
+      "display_name": "doubao-seed-2-2-turbo",
+      "type": "chat",
+      "reasoning": {
+        "supported": true,
+        "default": true
+      },
+      "tool_call": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "cost": {
+        "input": 0.46475,
+        "output": 2.32375,
+        "cache_read": 0.09295
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "metadata": {
+        "description": "Balancing performance and cost, comprehensively upgrading coding, agent, and multimodal capabilities, with stronger autonomous planning, long-horizon execution, and dynamic recovery abilities to handle real, complex enterprise tasks.",
+        "typeHints": [
+          "llm"
+        ],
+        "features": [
+          "thinking",
+          "tools",
+          "function_calling",
+          "structured_outputs"
+        ],
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "pricing": {
+          "cache_read": 0.09295,
+          "input": 0.46475,
+          "output": 2.32375
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true,
+      "extra_capabilities": {
+        "reasoning": {
+          "supported": true
+        }
+      }
+    },
+    {
+      "id": "gemini-decision-2",
+      "name": "gemini-decision-2",
+      "display_name": "gemini-decision-2",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0
+      },
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "metadata": {
+        "description": "Gemini Decision 2 is designed for judgment and decision-making tasks, helping developers build automated processes and agent workflows that require clear choices.",
+        "typeHints": [
+          "decision"
+        ],
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "pricing": {
+          "input": 0.1,
+          "output": 0
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "coze-2-2-turbo",
+      "name": "coze-2-2-turbo",
+      "display_name": "coze-2-2-turbo",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "document",
+          "audio"
+        ]
+      },
+      "cost": {
+        "input": 0.4412,
+        "output": 2.206,
+        "cache_read": 0.02206
+      },
+      "metadata": {
+        "description": "The first model in the Doubao Coze series, specifically enhanced for enterprise scenarios. It delivers simultaneous improvements in both coding and agent capabilities, while further improving token efficiency.",
+        "typeHints": [
+          "llm"
+        ],
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "document",
+          "audio"
+        ],
+        "pricing": {
+          "cache_read": 0.02206,
+          "input": 0.4412,
+          "output": 2.206
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "microsoft-decision-1.1",
+      "name": "microsoft-decision-1.1",
+      "display_name": "microsoft-decision-1.1",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "cost": {
+        "input": 0.042,
+        "output": 0.042
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      },
+      "metadata": {
+        "typeHints": [
+          "moderation"
+        ],
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "pricing": {
+          "input": 0.042,
+          "output": 0.042
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "decision-1.1",
+      "name": "decision-1.1",
+      "display_name": "decision-1.1",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "cost": {
+        "input": 0.042,
+        "output": 0.042
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      },
+      "metadata": {
+        "typeHints": [
+          "moderation"
+        ],
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "pricing": {
+          "input": 0.042,
+          "output": 0.042
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": true
+    },
+    {
+      "id": "dubbing_v2.5",
+      "name": "dubbing_v2.5",
+      "display_name": "dubbing_v2.5",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "audio",
+          "video"
+        ]
+      },
+      "metadata": {
+        "description": "Dub audio or video into a target language, including sung vocals. Billed by source duration per target language.",
+        "typeHints": [
+          "t2a"
+        ],
+        "inputModalities": [
+          "audio",
+          "video"
+        ],
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
+      "id": "eleven_realtime_v1_max",
+      "name": "eleven_realtime_v1_max",
+      "display_name": "eleven_realtime_v1_max",
+      "type": "audio",
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": true,
+      "modalities": {
+        "input": [
+          "audio"
+        ]
+      },
+      "cost": {
+        "input": 1.98,
+        "output": 9.9
+      },
+      "metadata": {
+        "description": "Real-time voice conversation for complex instructions and multi-step tasks. Billed for connected audio time and LLM input and output tokens.",
+        "typeHints": [
+          "tts",
+          "stt"
+        ],
+        "features": [
+          "tools",
+          "function_calling"
+        ],
+        "inputModalities": [
+          "audio"
+        ],
+        "pricing": {
+          "input": 1.98,
+          "output": 9.9
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
+      "id": "eleven_realtime_v1_mini",
+      "name": "eleven_realtime_v1_mini",
+      "display_name": "eleven_realtime_v1_mini",
+      "type": "audio",
+      "reasoning": {
+        "supported": false
+      },
+      "tool_call": true,
+      "modalities": {
+        "input": [
+          "audio"
+        ]
+      },
+      "cost": {
+        "input": 0.22,
+        "output": 6.6
+      },
+      "metadata": {
+        "description": "Real-time voice conversation with natural turn-taking and interruptions. Billed for connected audio time and LLM input and output tokens.",
+        "typeHints": [
+          "tts",
+          "stt"
+        ],
+        "features": [
+          "tools",
+          "function_calling"
+        ],
+        "inputModalities": [
+          "audio"
+        ],
+        "pricing": {
+          "input": 0.22,
+          "output": 6.6
+        },
+        "source": "public-provider-conf"
+      },
+      "vision": false
+    },
+    {
+      "id": "eleven_voice_changer_v2",
+      "name": "eleven_voice_changer_v2",
+      "display_name": "eleven_voice_changer_v2",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "audio"
+        ]
+      },
+      "metadata": {
+        "description": "Convert recorded speech or singing to a target voice while preserving timing and expression.",
+        "typeHints": [
+          "t2a"
+        ],
+        "inputModalities": [
+          "audio"
+        ],
+        "source": "public-provider-conf"
+      },
+      "vision": false
     }
   ],
   "metadata": {
