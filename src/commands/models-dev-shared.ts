@@ -171,6 +171,9 @@ export function createProvider(providerId: string, config: ProviderConfig): Prov
       case 'droprouter':
         return new providers.DropRouterProvider(config.apiUrl);
 
+      case 'martllm':
+        return new providers.MartLLMProvider(config.apiUrl);
+
       case 'groq': {
         const groqApiKey = config.getApiKey();
         if (groqApiKey) {

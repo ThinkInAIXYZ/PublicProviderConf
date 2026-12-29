@@ -177,6 +177,7 @@ Options:
 - Impact Relay (live API, no key needed)
 - Atlara (live API, no key needed)
 - DropRouter (live API, no key needed)
+- MartLLM (live API, no key needed)
 - BurnCloud (manual template)
 - Cysuo (manual template)
 - airub (manual template)

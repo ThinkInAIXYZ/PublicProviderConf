@@ -122,6 +122,13 @@ export function getDefaultConfig(): AppConfig {
     30
   );
 
+  providers['martllm'] = createProviderConfig(
+    'https://api.martllm.com/v1/models',
+    undefined,
+    10,
+    30
+  );
+
   providers['ollama'] = createProviderConfig(
     'manual-templates/ollama.json',
     undefined,
