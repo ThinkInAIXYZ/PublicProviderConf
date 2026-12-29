@@ -96,3 +96,12 @@ test('propagates request failures instead of returning an empty list', async () 
 
   await assert.rejects(provider.fetchModels(), /Failed to fetch MartLLM models: Request failed with status code 500/);
 });
+
+test('rejects a response without a data array instead of returning an empty list', async () => {
+  const provider = new MartLLMProvider('https://api.martllm.com/v1/models');
+  (provider as unknown as { client: { get: () => Promise<{ data: unknown }> } }).client = {
+    get: async () => ({ data: {} }),
+  };
+
+  await assert.rejects(provider.fetchModels(), /Failed to fetch MartLLM models: response has no data array/);
+});

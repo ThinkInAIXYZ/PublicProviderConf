@@ -107,7 +107,10 @@ export class MartLLMProvider implements Provider {
   async fetchModels(): Promise<ModelInfo[]> {
     try {
       const response = await this.client.get<MartLLMResponse>(this.apiUrl);
-      const models = Array.isArray(response.data?.data) ? response.data.data : [];
+      const models = response.data?.data;
+      if (!Array.isArray(models)) {
+        throw new Error('response has no data array');
+      }
       return models
         .map(mapMartLLMModel)
         .filter((model): model is ModelInfo => model !== null);
