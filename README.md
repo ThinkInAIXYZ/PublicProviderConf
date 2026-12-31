@@ -184,6 +184,7 @@ Options:
 - Hopscotch (manual template)
 - Scrokroad (manual template)
 - Ainestra Cloud (manual template)
+- AI API (aiapi.network) (manual template)
 - Ollama (snapshot templates)
 - SiliconFlow (snapshot templates)
 
@@ -195,6 +196,7 @@ airub rides on [`manual-templates/airub.json`](manual-templates/airub.json), whi
 Hopscotch rides on [`manual-templates/hopscotch.json`](manual-templates/hopscotch.json), a curated set of chat models from its OpenAI-compatible API at `https://api.hopscotchlabs.ai/v1`. Model IDs are `provider/model`. Limits and prices (USD per 1M tokens) follow `GET /v1/models`, which needs an API key, and `temperature` and `reasoning_options` were checked against the live API. The Claude entries set `temperature: false` because Anthropic refuses `temperature` for these models.
 Scrokroad rides on [`manual-templates/scrokroad.json`](manual-templates/scrokroad.json), which lists the chat models served by its OpenAI-compatible API at `https://api.scrokroad.com/v1`. Limits, image input and `reasoning_options` follow the model pages at `https://scrokroad.com/models`; `none` appears only for models that can turn reasoning off.
 Ainestra Cloud rides on [`manual-templates/ainestra.json`](manual-templates/ainestra.json), which lists the OpenAI-compatible chat models (`platform=openai`) published on its unauthenticated public pricing feed (`https://api.ainestracloud.com/api/v1/pricing/public`, CNY converted to USD at the feed's 7.2 reference rate) for its built-in DeepChat provider (`ainestra`, `https://api.ainestracloud.com/v1`). Limits and capability flags follow the canonical model entries; Anthropic-native `/v1/messages` models are intentionally omitted from the OpenAI-compatible preset list.
+AI API (aiapi.network) rides on [`manual-templates/aiapi-network.json`](manual-templates/aiapi-network.json), a set of chat models from its OpenAI-compatible API at `https://api.aiapi.network/v1`. Limits, inputs and capability flags follow the model pages at `https://aiapi.network/models`. `GET /v1/models` needs an API key ([create one](https://aiapi.network/keys)), and `reasoning_options` and prices are left out.
 
 The Google entry for `gemini-4-argon` sets `temperature: false` because Google ignores `temperature`, `top_p`, and `top_k`. Its introductory prices are $2 input / $10 output and $0.10 cached input per million tokens through November 30, 2026; from December 1, 2026, these become $4 / $20 and $0.20. The template records `metadata.pricingValidUntil` and the scheduled rates without overriding upstream costs or automatically switching prices. Its 32,768 output limit is a conservative catalog setting. Argon is outside the curated `custom-provider` selection. See the [official migration and pricing guide](https://ai.google.dev/gemini-api/docs/latest-model).
 
